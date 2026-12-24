@@ -68,18 +68,21 @@ body:has(.hero) header:not(.on,.open) .logo{opacity:0;visibility:hidden}
 .l-frame,.l-tanks,.l-plant{--m:linear-gradient(to top,#000 45%,transparent 55%) 0 0/100% 222% no-repeat;-webkit-mask:var(--m);mask:var(--m)}
 .l-pipes{--m:linear-gradient(to right,#000 45%,transparent 55%) 100% 0/222% 100% no-repeat;-webkit-mask:var(--m);mask:var(--m)}
 .l-filters{-webkit-mask:radial-gradient(circle at 46% 62%,#000 var(--r),transparent calc(var(--r) + 20%));mask:radial-gradient(circle at 46% 62%,#000 var(--r),transparent calc(var(--r) + 20%))}
-.go div{animation:up 1.5s cubic-bezier(.45,.05,.35,1) both}
-.go .l-draw{animation:none}
-.go .l-frame{animation-delay:.7s}
-.go .l-pipes{animation-name:across;animation-duration:2s;animation-delay:2s}
-.go .l-tanks{animation-delay:3.8s}
-.go .l-filters{animation-name:open;animation-delay:4.8s}
-.go .l-plant{animation-delay:5.7s}
-.done div:not(.l-plant){display:none}
-.done .l-plant{animation:none;-webkit-mask:none;mask:none}
-@keyframes up{to{-webkit-mask-position:0 100%;mask-position:0 100%}}
-@keyframes across{to{-webkit-mask-position:0 0;mask-position:0 0}}
-@keyframes open{to{--r:110%}}
+/* what is still missing stays as a faint drawing */
+.pic div:not(.l-draw) img+img{opacity:.2}
+/* one loop of 21.2 s: drawing, frame, pipes, tanks, filters, pumps and cables. Every step ends with a pause of 2 s; the loop closes with a fade to the drawing */
+.go div:not(.l-draw){animation:21.2s linear infinite both}
+.go div.l-frame{animation-name:k-frame}
+.go div.l-pipes{animation-name:k-pipes}
+.go div.l-tanks{animation-name:k-tanks}
+.go div.l-filters{animation-name:k-filters}
+.go div.l-plant{animation-name:k-plant}
+.rest div:not(.l-draw){animation-play-state:paused}
+@keyframes k-frame{0%{-webkit-mask-position:0 0;mask-position:0 0;opacity:1}9.43%{-webkit-mask-position:0 0;mask-position:0 0;animation-timing-function:cubic-bezier(.45,.05,.35,1)}16.51%{-webkit-mask-position:0 100%;mask-position:0 100%}89.62%{opacity:1;-webkit-mask-position:0 100%;mask-position:0 100%}89.72%,100%{opacity:0;-webkit-mask-position:0 100%;mask-position:0 100%}}
+@keyframes k-pipes{0%{-webkit-mask-position:100% 0;mask-position:100% 0;opacity:1}25.94%{-webkit-mask-position:100% 0;mask-position:100% 0;animation-timing-function:cubic-bezier(.45,.05,.35,1)}35.38%{-webkit-mask-position:0 0;mask-position:0 0}89.62%{opacity:1;-webkit-mask-position:0 0;mask-position:0 0}89.72%,100%{opacity:0;-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes k-tanks{0%{-webkit-mask-position:0 0;mask-position:0 0;opacity:1}44.81%{-webkit-mask-position:0 0;mask-position:0 0;animation-timing-function:cubic-bezier(.45,.05,.35,1)}51.89%{-webkit-mask-position:0 100%;mask-position:0 100%}89.62%{opacity:1;-webkit-mask-position:0 100%;mask-position:0 100%}89.72%,100%{opacity:0;-webkit-mask-position:0 100%;mask-position:0 100%}}
+@keyframes k-filters{0%{--r:-20%;opacity:1}61.32%{--r:-20%;animation-timing-function:cubic-bezier(.45,.05,.35,1)}68.40%{--r:110%}89.62%{opacity:1;--r:110%}89.72%,100%{opacity:0;--r:110%}}
+@keyframes k-plant{0%{-webkit-mask-position:0 0;mask-position:0 0;opacity:1}77.83%{-webkit-mask-position:0 0;mask-position:0 0;animation-timing-function:cubic-bezier(.45,.05,.35,1)}84.91%{-webkit-mask-position:0 100%;mask-position:0 100%}94.34%{opacity:1;-webkit-mask-position:0 100%;mask-position:0 100%}100%{opacity:0;-webkit-mask-position:0 100%;mask-position:0 100%}}
 
 /* bands */
 .band{position:relative;padding:var(--band) var(--gap)}
@@ -252,5 +255,5 @@ footer{grid-template-columns:1fr}footer nav{justify-content:flex-start}
 }
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}*{transition:none!important}
-.pic div:not(.l-plant){display:none}.pic .l-plant{animation:none;-webkit-mask:none;mask:none}
+.pic div:not(.l-plant){display:none}.go div.l-plant,.pic .l-plant{animation:none;-webkit-mask:none;mask:none}
 }

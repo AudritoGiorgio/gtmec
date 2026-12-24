@@ -6,13 +6,13 @@ const name = e => e.tagName === 'IMG' ? 'alt' : 'aria-label';
 $$('[data-a]').forEach(e => { if (!e.dataset.a.startsWith('-') && isNaN(e.dataset.a)) IT[e.dataset.a] = e.getAttribute(name(e)); });
 let lang = 'it';
 
-// hero: the plant builds itself once, when all its images are ready
+// hero: the plant builds itself in a loop, once all its images are ready; it rests while it is out of view
 const plant = $('.pic');
 if (plant) {
   const wait = ms => new Promise(f => setTimeout(f, ms));
   const seen = new Promise(f => document.hidden ? document.addEventListener('visibilitychange', f, { once: true }) : f());
   Promise.race([Promise.all($$('img', plant).map(i => i.decode().catch(() => {}))), wait(8000)]).then(() => seen).then(() => plant.classList.add('go'));
-  $('.l-plant').addEventListener('animationend', () => plant.classList.add('done'));
+  new IntersectionObserver(([e]) => plant.classList.toggle('rest', !e.isIntersecting)).observe(plant);
 }
 
 // language
