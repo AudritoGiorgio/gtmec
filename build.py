@@ -17,8 +17,9 @@ if not PROJECTS: nav=[x for x in nav if x[0]!='progetti']
 URL=lambda i:'galleria.html' if i=='progetti' else f'{i}.html' if i in('settori','servizi','contatti') else f'index.html#{i}'
 N=lambda p:''.join(t(p+i,a,b,'a',f' href="{URL(i)}"') for i,a,b in nav)
 LOGO='<a class="logo" href="index.html" aria-label="GTmec"><b>GT<small>MEC.</small></b></a>'
-S=[('Il vostro disegno','Your drawing'),('Telai e linea principale','Frames and main line'),('Serbatoi e pompe','Tanks and pumps'),('Moduli filtranti','Filter modules'),('Collegamenti: impianto finito','Connections: finished plant')]
-pics=''.join(f'<div{" class=on" if n==2 else ""}>'+''.join(f'<img {"src" if n==2 else "data-src"}="img/{f}" alt="">' for f in([f'w{n}.webp',f'w{n}L.svg'] if n<4 else ['w4.webp']))+'</div>' for n in range(5))
+# hero: one automatic animation, from the drawing to the plant. Each layer shows what is built and, as lines, what is still missing
+LAYERS=('draw','frame','pipes','tanks','filters','plant')
+pics=''.join(f'<div class="l-{n}"><img src="img/a-{n}.webp" alt="">'+(f'<img src="img/a-{n}.svg" alt="">' if n!='plant' else '')+'</div>' for n in LAYERS)
 # sector: id, name, what we build, link, parts (image, x %, y %, width %)
 sec=[
 ('alimentare','Alimentare','Food','Serbatoi, tramogge e curve saldate in acciaio inox','Tanks, hoppers and welded elbows in stainless steel','Scopri il settore alimentare','Explore the food sector',
@@ -71,6 +72,7 @@ h=f'''<!DOCTYPE html>
 <meta name="theme-color" content="#0a1420">
 <link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<noscript><style>.pic .l-plant{{-webkit-mask:none;mask:none}}</style></noscript>
 </head>
 <body id="top">
 {t('skip','Vai al contenuto','Skip to content','a',' class="skip" href="#azienda"')}
@@ -84,11 +86,7 @@ h=f'''<!DOCTYPE html>
 <h1 class="logo" aria-label="GTmec"><b>GT<small>MEC.</small></b></h1>
 {t('sub','Componenti, strutture e tubazioni in acciaio inox per l’industria','Stainless steel components, frames and pipework for industry','p',' class="sub"')}
 <div class="pic" role="img" {alt('a-hero','Un impianto con serbatoi, pompe e tubazioni in acciaio inox che passa dal disegno al metallo','A plant with stainless steel tanks, pumps and pipework, going from drawing to metal','aria-label')}>{pics}</div>
-<div class="steps">
 {t('send',*QUOTE,'a',' class="btn" href="#contatti"')}
-<p class="sr" aria-live="polite" id="txt">{S[2][0]}</p>
-<div class="row" id="row" role="group" {alt('a-row','Dal disegno all’impianto','From drawing to plant','aria-label')}>{''.join(f'<button type="button" aria-label="{a}" aria-pressed="{"true" if n==2 else "false"}"{" class=done" if n<=2 else ""}>{t("draw","Disegno","Drawing") if n==0 else t("plant","Impianto","Plant") if n==4 else ""}</button>' for n,(a,b) in enumerate(S))}</div>
-</div>
 </section>
 
 <section class="band light who" id="azienda">
@@ -130,11 +128,10 @@ h=f'''<!DOCTYPE html>
 </body>
 </html>
 '''
-T['steps']=[[a for a,b in S],[b for a,b in S]]
 def write(name,html,title_en):
     html=re.sub(r'<!--menu-->.*?<!--/menu-->\n','',html) if name=='index.html' else re.sub(r'<!--/?menu-->','',html)
     keys=set(re.findall(r'data-[ta]="([^"]+)"',html))
-    D={k:v for k,v in T.items() if k in keys or k=='steps'};D['title']=title_en
+    D={k:v for k,v in T.items() if k in keys};D['title']=title_en
     open(name,'w').write(html.replace('EN_JSON',json.dumps(D,ensure_ascii=False).replace('</','<\\/')))
 write('index.html',h,'GTmec: from drawing to plant')
 body=f'''<section class="intro">

@@ -50,8 +50,7 @@ nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
 /* hero */
 .hero{position:relative;display:flex;flex-direction:column;min-height:max(100svh,660px);padding:128px var(--gap) 48px;color:var(--white);overflow:hidden;isolation:isolate}
 .pic{position:absolute;inset:0;z-index:-1}
-.pic div{position:absolute;inset:0;opacity:0;transition:opacity var(--slow)}
-.pic .on{opacity:1}
+.pic div{position:absolute;inset:0}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 50%}
 h1{font-size:var(--t1);line-height:1}
 /* the logo is the title of the first screen; the one in the header appears on scroll */
@@ -62,12 +61,25 @@ header .logo{transition:opacity var(--calm),visibility var(--calm)}
 body:has(.hero) header:not(.on,.open) .logo{opacity:0;visibility:hidden}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(10,20,32,.88),rgba(10,20,32,0)) 0 0/100% 130px no-repeat,radial-gradient(ellipse 38% 42% at 13% 27%,rgba(10,20,32,.93) 45%,rgba(10,20,32,0))}
 .sub{margin-top:20px;max-width:17em;font-size:var(--t4);line-height:1.4;color:var(--light)}
-.steps{margin-top:auto;width:min(100%,440px);display:grid;gap:12px;font-size:var(--t5)}
-.steps .btn{justify-self:start;margin-bottom:24px}
-.row{display:flex;gap:8px}
-.row button{flex:1;min-height:48px;padding:0 2px;border:0;border-top:3px solid rgba(255,255,255,.35);background:none;color:inherit;font:500 var(--t6) "Hanken Grotesk",sans-serif;text-align:left;cursor:pointer;transition:border-color var(--calm)}
-.row button:last-child{text-align:right}
-.row .done{border-color:var(--arc)}
+.hero>.btn{margin-top:auto;align-self:flex-start}
+
+/* the plant builds itself: the frame from the ground up, the pipes from left to right, then tanks, filters, pumps and cables */
+@property --r{syntax:"<percentage>";inherits:false;initial-value:-20%}
+.l-frame,.l-tanks,.l-plant{--m:linear-gradient(to top,#000 45%,transparent 55%) 0 0/100% 222% no-repeat;-webkit-mask:var(--m);mask:var(--m)}
+.l-pipes{--m:linear-gradient(to right,#000 45%,transparent 55%) 100% 0/222% 100% no-repeat;-webkit-mask:var(--m);mask:var(--m)}
+.l-filters{-webkit-mask:radial-gradient(circle at 46% 62%,#000 var(--r),transparent calc(var(--r) + 20%));mask:radial-gradient(circle at 46% 62%,#000 var(--r),transparent calc(var(--r) + 20%))}
+.go div{animation:up 1.5s cubic-bezier(.45,.05,.35,1) both}
+.go .l-draw{animation:none}
+.go .l-frame{animation-delay:.7s}
+.go .l-pipes{animation-name:across;animation-duration:2s;animation-delay:2s}
+.go .l-tanks{animation-delay:3.8s}
+.go .l-filters{animation-name:open;animation-delay:4.8s}
+.go .l-plant{animation-delay:5.7s}
+.done div:not(.l-plant){display:none}
+.done .l-plant{animation:none;-webkit-mask:none;mask:none}
+@keyframes up{to{-webkit-mask-position:0 100%;mask-position:0 100%}}
+@keyframes across{to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes open{to{--r:110%}}
 
 /* bands */
 .band{position:relative;padding:var(--band) var(--gap)}
@@ -205,8 +217,7 @@ header.open{background:var(--deep)}header.open nav{display:flex}
 .hero::after{display:none}
 .sub{margin-top:-8px;max-width:24em}
 .pic{position:relative;inset:auto;z-index:0;height:clamp(300px,58vw,460px);margin-inline:calc(var(--gap)*-1)}
-.steps{margin:0;width:100%;order:3}
-.steps .btn{margin-bottom:16px}
+.hero>.btn{margin:0}
 dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .who,.sector{grid-template-columns:minmax(0,1fr)}
 .sectors{--r:min(58vw,300px);--cx:calc(100% + 8vw + 8px);--cy:calc(100% - var(--r)*.93 - 40px);height:auto;padding:var(--band) var(--gap) calc(var(--r)*1.86 + 72px)}
@@ -241,4 +252,5 @@ footer{grid-template-columns:1fr}footer nav{justify-content:flex-start}
 }
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}*{transition:none!important}
+.pic div:not(.l-plant){display:none}.pic .l-plant{animation:none;-webkit-mask:none;mask:none}
 }

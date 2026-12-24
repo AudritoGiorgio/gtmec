@@ -4,21 +4,16 @@ const EN = JSON.parse($('#en').textContent), IT = { title: document.title };
 $$('[data-t]').forEach(e => { IT[e.dataset.t] = e.innerHTML; });
 const name = e => e.tagName === 'IMG' ? 'alt' : 'aria-label';
 $$('[data-a]').forEach(e => { if (!e.dataset.a.startsWith('-') && isNaN(e.dataset.a)) IT[e.dataset.a] = e.getAttribute(name(e)); });
-let lang = 'it', step = 2;
+let lang = 'it';
 
-// hero: one step at a time, from drawing to metal
-const pics = $$('.pic > div'), btns = $$('#row button');
-const load = () => $$('.pic [data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
-function show(n) {
-  if (!pics.length) return;
-  load(); step = n;
-  const names = EN.steps[lang === 'en' ? 1 : 0];
-  pics.forEach((d, i) => d.classList.toggle('on', i === n));
-  btns.forEach((b, i) => { b.classList.toggle('done', i <= n); b.setAttribute('aria-pressed', i === n); b.setAttribute('aria-label', names[i]); });
-  $('#txt').textContent = names[n];
+// hero: the plant builds itself once, when all its images are ready
+const plant = $('.pic');
+if (plant) {
+  const wait = ms => new Promise(f => setTimeout(f, ms));
+  const seen = new Promise(f => document.hidden ? document.addEventListener('visibilitychange', f, { once: true }) : f());
+  Promise.race([Promise.all($$('img', plant).map(i => i.decode().catch(() => {}))), wait(8000)]).then(() => seen).then(() => plant.classList.add('go'));
+  $('.l-plant').addEventListener('animationend', () => plant.classList.add('done'));
 }
-btns.forEach((b, i) => b.addEventListener('click', () => show(i)));
-if (pics.length) addEventListener('load', load);
 
 // language
 function setLang(l) {
@@ -28,7 +23,6 @@ function setLang(l) {
   $$('[data-a]').forEach(e => { if (D[e.dataset.a]) e.setAttribute(name(e), D[e.dataset.a]); });
   document.title = D.title;
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
-  show(step);
   try { localStorage.setItem('gtmec-lang', l); } catch {}
 }
 $$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
