@@ -99,8 +99,7 @@ h=f'''<!DOCTYPE html>
 </section>
 
 <section class="band light who" id="azienda">
-{t('who','Profilo operativo','Company profile','p',' class="tag"')}
-{t('whop','Costruzione di componenti, strutture e tubazioni su disegno tecnico per l’industria di processo','Components, frames and pipework built from technical drawings for the process industry','h2')}
+{t('who','Azienda','Company','h2',' class="sr"')}
 <dl class="facts">
 {facts}
 </dl>
