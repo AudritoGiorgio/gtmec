@@ -126,11 +126,7 @@ dd{margin:0}
 .mark{position:absolute;left:var(--cx);top:var(--cy);width:0;height:0;transform:rotate(calc(var(--at)*-1deg));transition:transform var(--slow);pointer-events:none}
 .mark::after{content:"";right:var(--r);top:0;width:24px;height:24px;margin:-12px;background:var(--arc)}
 
-/* parts on the Settori page */
-.part{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1;transform:translate(-50%,-50%)}
-.part img{width:100%;height:auto}
-
-/* Settori page */
+/* first lines of the inner pages, and their sections */
 .intro{background:var(--deep);color:var(--white);padding:clamp(150px,20vh,220px) var(--gap) 56px}
 .intro p{max-width:32em;margin-top:24px;font-size:var(--t4);color:var(--light)}
 .intro nav{flex-wrap:wrap;gap:4px 32px;margin-top:44px;font-size:var(--t5);font-weight:600}
@@ -140,11 +136,9 @@ dd{margin:0}
 .lead{margin-top:16px;font-size:var(--t4)}
 .nb{white-space:nowrap}
 .sector .lead{max-width:23em}
-.made{margin-top:20px;font-size:var(--t5);opacity:.78}
 .sector dl{grid-template-columns:minmax(0,1fr);gap:20px;margin:36px 0}
 .sector dt{font-size:var(--t6);opacity:.75}
 .sector dd{margin-top:4px;line-height:1.45;font-size:var(--t5);font-weight:600}
-.sector .parts{position:relative;inset:auto;aspect-ratio:1.15}
 
 /* projects: the whole plant and, overlapping, its detail */
 .work{--h:clamp(620px,100svh,960px);height:var(--h);padding:0;overflow:clip;isolation:isolate}
@@ -307,4 +301,45 @@ html{scroll-behavior:auto}*{transition:none!important}
 .draws dt::after{bottom:auto;top:calc(var(--q)*100% - 18px)}
 .draws div::before{transform:scaleX(min(1,var(--q)*3));transform-origin:0 0}
 .draws div:last-child::after{transform:scaleX(clamp(0,(var(--q) - .75)*4,1));transform-origin:0 0}
+}
+
+/* Settori page: one weld runs down the page and joins the four components. Everything is measured in --u, one unit of the drawing (1440 wide, 390 on a phone), so the weld always meets the parts */
+body:has(.seam) header{background:var(--deep)}
+.seam{container-type:inline-size;overflow:clip}
+.stage{--u:calc(min(100cqw,1920px)/1440);position:relative;isolation:isolate;width:calc(1440*var(--u));height:calc(4180*var(--u));margin-inline:auto}
+.stage svg,.bead,.bead img{position:absolute;inset:0;width:100%;height:100%}
+.stage svg{fill:none;stroke:var(--white);stroke-opacity:.28;stroke-width:1.5}
+.stage path{vector-effect:non-scaling-stroke}
+.stage .on-phone{display:none}
+.bead{z-index:2;pointer-events:none}
+.open{position:absolute;left:calc(80*var(--u));top:max(190*var(--u),124px);width:calc(520*var(--u))}
+.open h1{font-size:max(68*var(--u),44px)}
+.stage .lead{color:var(--light);font-size:clamp(17px,20*var(--u),25px);line-height:1.5}
+.open .lead{margin-top:max(22*var(--u),14px);max-width:23em}
+.job{position:absolute;left:0;width:100%;top:calc((520 + 900*var(--n))*var(--u));height:calc(900*var(--u))}
+.job img{position:absolute;top:0;right:calc(-24*var(--u));width:calc(900*var(--u));height:auto;max-width:none;--to:left;-webkit-mask:linear-gradient(to var(--to),#000 83%,transparent),linear-gradient(transparent,#000 9%,#000 89%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(to var(--to),#000 83%,transparent),linear-gradient(transparent,#000 9%,#000 89%,transparent);mask-composite:intersect;transition:opacity 1s var(--ease)}
+.job:nth-of-type(even) img{right:auto;left:calc(-24*var(--u));--to:right}
+.job div{position:absolute;left:calc(80*var(--u));top:calc(316*var(--u));width:calc(410*var(--u))}
+.job:nth-of-type(even) div{left:calc(952*var(--u))}
+.job h2{font-size:clamp(28px,56*var(--u),76px)}
+.job .lead{margin-top:max(16*var(--u),10px)}
+/* while the weld runs: a component stays dim until the arc reaches it */
+.spark{display:none;position:absolute;left:0;top:0;z-index:2;width:180px;height:180px;margin:-90px;pointer-events:none;border-radius:50%;background:radial-gradient(#fff 6px,transparent 8px),radial-gradient(rgba(207,230,255,.95),rgba(120,185,255,.45) 25%,rgba(120,185,255,0) 70%)}
+.welding .spark{display:block}
+.welding .job:not(.lit) img{opacity:.2}
+@media(min-width:1921px){.job img{-webkit-mask-image:linear-gradient(to var(--to),transparent,#000 10%,#000 83%,transparent),linear-gradient(transparent,#000 9%,#000 89%,transparent);mask-image:linear-gradient(to var(--to),transparent,#000 10%,#000 83%,transparent),linear-gradient(transparent,#000 9%,#000 89%,transparent)}}
+@media(max-width:760px){
+.stage{--u:calc(100cqw/390);width:100%;height:calc(3190*var(--u))}
+.stage .on-wide{display:none}.stage .on-phone{display:block}
+.open{left:calc(21.6*var(--u));top:calc(118*var(--u));width:calc(272*var(--u))}
+.open h1{font-size:calc(46*var(--u))}
+.stage .lead{font-size:max(17px,18.5*var(--u))}
+.open .lead{margin-top:calc(18*var(--u))}
+.job,.job:nth-of-type(even){top:calc((520 + 690*var(--n))*var(--u));height:calc(690*var(--u))}
+.job img,.job:nth-of-type(even) img{left:0;right:auto;top:calc(195*var(--u));width:100%}
+.job div{left:calc(72*var(--u));top:calc(16*var(--u));width:calc(298*var(--u))}
+.job:nth-of-type(even) div{left:calc(21.6*var(--u))}
+.job h2{font-size:calc(35*var(--u))}
+.job .lead{margin-top:calc(10*var(--u))}
+.spark{width:120px;height:120px;margin:-60px;background:radial-gradient(#fff 4px,transparent 6px),radial-gradient(rgba(207,230,255,.95),rgba(120,185,255,.45) 25%,rgba(120,185,255,0) 70%)}
 }

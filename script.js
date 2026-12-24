@@ -108,6 +108,55 @@ if (facts && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   }
 }
 
+// Settori page: the scroll welds one bead down the page. What is welded stays; each component lights up when the arc reaches it
+const stage = $('.stage');
+if (stage && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const bead = $('.bead', stage), spark = $('.spark', stage), jobs = $$('.job', stage);
+  let points = [], size = 0, total = 0, width = 0, want = 0, done = 0, before = 0, busy = false;
+  // the visible path as a list of points, in pixels of the page
+  function measure() {
+    if (stage.clientWidth === width) return;
+    const part = size ? done / size : 0;
+    width = stage.clientWidth;
+    const line = $$('svg', stage).find(e => getComputedStyle(e).display !== 'none'), path = $("path", line), k = width / line.viewBox.baseVal.width;
+    total = path.getTotalLength(); size = stage.clientHeight;
+    points = Array.from({ length: 601 }, (_, i) => { const p = path.getPointAtLength(total * i / 600); return [p.x * k, p.y * k]; });
+    total *= k; done = part * size;
+  }
+  // the place on the path at a height of the page, and the direction there
+  function place(y) {
+    let a = 0, b = points.length - 1;
+    while (b - a > 1) { const m = (a + b) >> 1; if (points[m][1] <= y) a = m; else b = m; }
+    const [p, q] = [points[a], points[b]], u = (y - p[1]) / (q[1] - p[1]);
+    return [p[0] + (q[0] - p[0]) * u, (q[0] - p[0]) / (q[1] - p[1])];
+  }
+  function show() {
+    // the bead ends square to its direction: a short slanted cut around the arc, level elsewhere
+    const [x, slope] = place(done), h = width > 760 ? 24 : 16, d = Math.min(3, Math.abs(slope)) * Math.sign(slope) * h;
+    bead.style.clipPath = `polygon(0 -20px,100% -20px,100% ${done - d}px,${x + h}px ${done - d}px,${x - h}px ${done + d}px,0 ${done + d}px)`;
+    spark.style.transform = `translate(${x}px,${done}px)`;
+    jobs.forEach(e => { if (!e.classList.contains('lit') && done > e.offsetTop + e.offsetHeight * .16) e.classList.add('lit'); });
+  }
+  function go(now) {
+    const dt = Math.min(.05, (now - before) / 1000);
+    before = now;
+    done += (want - done) * (1 - Math.exp(-dt * 7));
+    if (want - done < .5) { done = want; busy = false; }
+    if (done >= size) { stage.classList.remove('welding'); bead.style.clipPath = ''; return; }
+    show();
+    if (busy) requestAnimationFrame(go);
+  }
+  function follow() {
+    measure();
+    if (!stage.classList.contains('welding')) return;
+    const r = stage.getBoundingClientRect(), foot = document.documentElement.scrollHeight - innerHeight - scrollY;
+    // the arc keeps to a line at two thirds of the screen; at the end of the page the weld is whole
+    want = Math.max(done, Math.min(size, foot < 4 ? size : innerHeight * .66 - r.top));
+    if (!busy) { busy = true; before = performance.now(); requestAnimationFrame(go); }
+  }
+  stage.classList.add('welding'); follows.push(follow);
+}
+
 // on scroll: solid header, and the sector or service in view
 let queued = false;
 function draw() {

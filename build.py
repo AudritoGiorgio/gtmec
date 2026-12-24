@@ -28,23 +28,20 @@ LOGO='<a class="logo" href="index.html" aria-label="GTmec"><b>GT<small>MEC.</sma
 # hero: one automatic animation in a loop, from the drawing to the plant. Each layer shows what is built and, as lines, what is still missing
 LAYERS=('draw','frame','pipes','tanks','filters','plant')
 pics=''.join(f'<div class="l-{n}"><img src="img/c-{n}.webp" alt="">'+(f'<img src="img/c-{n}.svg" alt="">' if n!='plant' else '')+'</div>' for n in LAYERS)
-# sector: id, name, what we build, link, parts (image, x %, y %, width %)
+# sector: id, name, what the picture on the Sectors page shows, link
 sec=[
-('alimentare','Alimentare','Food','Serbatoi, tramogge e curve saldate in acciaio inox','Tanks, hoppers and welded elbows in stainless steel','Scopri il settore alimentare','Explore the food sector',
- [('tank',45,42,58),('hopper',82,66,36),('elbow',17,76,32)]),
-('farmaceutico','Farmaceutico','Pharmaceutical','Contenitori filtro, tubazioni e raccordi in acciaio inox','Filter housings, pipework and fittings in stainless steel','Scopri il settore farmaceutico','Explore the pharmaceutical sector',
- [('housing',50,42,56),('spool',20,72,40),('tee',82,70,34)]),
-('energetico','Energetico','Energy','Componenti flangiati, collettori e flange in acciaio inox e ferro','Flanged components, manifolds and flanges in stainless and carbon steel','Scopri il settore energetico','Explore the energy sector',
- [('flanged',47,40,52),('manifold',66,79,56),('flange',17,70,30)]),
-('acque','Trattamento acque','Water treatment','Moduli, filtri e tubazioni in acciaio inox','Modules, filters and pipework in stainless steel','Scopri il trattamento acque','Explore water treatment',
- [('rack',47,40,62),('filter',84,58,42),('gaugepipe',24,80,40)])]
+('alimentare','Alimentare','Food','Struttura di un nastro trasportatore in acciaio inox, con cordoni di saldatura in vista','Stainless steel conveyor structure with exposed weld beads','Scopri il settore alimentare','Explore the food sector'),
+('farmaceutico','Farmaceutico','Pharmaceutical','Dosatore industriale con piccoli tubi in acciaio inox e curve saldate','Industrial dosing unit with small stainless steel tubes and welded elbows','Scopri il settore farmaceutico','Explore the pharmaceutical sector'),
+('energetico','Energetico','Energy','Tre condotte in acciaio con valvole flangiate e giunti saldati','Three steel pipelines with flanged valves and welded joints','Scopri il settore energetico','Explore the energy sector'),
+('acque','Trattamento acque','Water treatment','Telaio di osmosi inversa con contenitori per membrane e collettori saldati','Reverse osmosis frame with membrane housings and welded manifolds','Scopri il trattamento acque','Explore water treatment')]
+# the weld that runs down the Sectors page: name, width, height, path. The picture seam-<name>.webp follows the same path
+SEAM=[('wide',1440,4180,'M800.0 -10.0C800.0 9.9 800.0 19.9 800.0 33.1C800.0 392.8 622.2 430.3 548.0 790.0C522.0 916.0 522.0 1042.0 548.0 1168.0C605.1 1444.7 834.9 1413.3 892.0 1690.0C918.0 1816.0 918.0 1942.0 892.0 2068.0C834.9 2344.7 605.1 2313.3 548.0 2590.0C522.0 2716.0 522.0 2842.0 548.0 2968.0C605.1 3244.7 834.9 3213.3 892.0 3490.0C918.0 3616.0 918.0 3742.0 892.0 3868.0C865.4 3996.8 832.0 4061.2 832.0 4190.0'),
+('phone',390,3190,'M355.0 -10.0C355.0 51.9 355.0 103.8 355.0 173.0C355.0 348.8 44.6 374.2 35.0 550.0C27.2 693.3 27.2 836.7 35.0 980.0C42.4 1115.2 347.6 1104.8 355.0 1240.0C362.8 1383.3 362.8 1526.7 355.0 1670.0C347.6 1805.2 42.4 1794.8 35.0 1930.0C27.2 2073.3 27.2 2216.7 35.0 2360.0C42.4 2495.2 347.6 2484.8 355.0 2620.0C362.8 2763.3 362.8 2906.7 355.0 3050.0C351.7 3110.0 349.0 3140.0 349.0 3200.0')]
 # what each sector asks of a weld. Keep only what the workshop really does and checks
 NEED={'alimentare':('Saldature sanitarie a piena penetrazione, assenza di zone morte e pulibilità CIP','Full-penetration sanitary welds, zero dead legs and CIP cleanability'),
 'farmaceutico':('Saldature con flussaggio inerte, <span class="nb">micro-rugosità</span> controllata (Ra) e passivazione','Inert-gas purged welds, controlled <span class="nb">micro-roughness</span> (Ra) and passivation'),
 'energetico':('Resistenza a fatica termica, cicli di pressione e sollecitazioni strutturali continue','Resistance to thermal fatigue, pressure cycling and continuous structural loads'),
 'acque':('Tenuta alla corrosione interstiziale, ai cloruri e agli agenti chimici aggressivi','Resistance to crevice corrosion, chlorides and aggressive chemical agents')}
-def parts(ps):
-    return ''.join(f'<span class="part" style="--x:{x}%;--y:{y}%;--w:{w}%"><img src="img/p-{f}.webp" width="900" height="900" alt="" loading="lazy"></span>' for f,x,y,w in ps)
 facts='\n'.join(f'<div><dt>0{n} / {t("f-"+k,*l)}</dt>{t("f-"+k+"-d",*d,"dd",' class="val"')}{t("f-"+k+"-p",*p,"dd")}</div>' for n,(k,l,d,p) in enumerate(FACTS,1))
 ANG=(-43,-14,14,43)
 on=lambda n:' on' if n==0 else ''
@@ -154,23 +151,27 @@ def write(name,html,title_en):
     D={k:v for k,v in T.items() if k in keys};D['title']=title_en
     open(name,'w').write(html.replace('EN_JSON',json.dumps(D,ensure_ascii=False).replace('</','<\\/')))
 write('index.html',h,'GTmec: from drawing to plant')
-body=f'''<section class="intro">
-{t('st','Settori','Sectors','h1')}
-{t('stp','Costruiamo componenti, strutture e tubazioni per quattro industrie in cui la saldatura conta','We build components, frames and pipework for four industries where welding matters','p')}
-{'<nav aria-label="Settori / Sectors">'+''.join(t('g-'+x[0],x[1],x[2],'a',f' href="#{x[0]}"') for x in sec)+'</nav>'}
+body=f'''<section class="dark seam">
+<div class="stage">
+{''.join(f'<svg class="on-{n}" viewBox="0 0 {w} {hh}" aria-hidden="true"><path d="{d}"/></svg>' for n,w,hh,d in SEAM)}
+<div class="open">{t('st','Settori','Sectors','h1')}{t('stp','Costruiamo componenti, strutture e tubazioni per quattro industrie in cui la saldatura conta','We build components, frames and pipework for four industries where welding matters','p',' class="lead"')}</div>
+'''
+for n,(k,a,b,c,d,l1,l2) in enumerate(sec):
+    body+=f'''<section class="job" id="{k}" style="--n:{n}">
+<img src="img/s-{k}.webp" srcset="img/s-{k}-800.webp 800w, img/s-{k}.webp 1400w" sizes="(max-width:760px) 100vw, 63vw" width="1400" height="1400"{' loading="lazy"' if n else ''} {alt('a-'+k,c,d)}>
+<div>{t(k,a,b,'h2')}{t(k+'-p',*NEED[k],'p',' class="lead"')}</div>
 </section>
 '''
-for n,(k,a,b,c,d,l1,l2,ps) in enumerate(sec):
-    body+=f'''<section class="band {('light','dark','mid','dark')[n]} sector" id="{k}">
-<div>{t(k,a,b,'h2')}{t(k+'-p',*NEED[k],'p',' class="lead"')}{t(k+'-b',c,d,'p',' class="made"')}</div>
-<div class="parts" role="img" {alt('a-'+k,c,d,'aria-label')}>{parts(ps)}</div>
+body+='''<picture class="bead"><source media="(max-width:760px)" srcset="img/seam-phone.webp"><img src="img/seam-wide.webp" alt=""></picture>
+<i class="spark"></i>
+</div>
 </section>
 '''
 body+=END
 i=h.index('<main>')+6;j=h.index('</main>')
 p=h[:i]+body+h[j:]
 p=p.replace('<title>GTmec: dal disegno all’impianto</title>','<title>GTmec: i settori</title>').replace('href="#azienda">Vai','href="#alimentare">Vai')
-p=re.sub(r'(name="claude:search" content=")[^"]*',r'\1Sectors page of the GTmec website, in Italian and English. Four industries: food, pharmaceutical, energy and water treatment, each with what is built and brushed steel parts. A menu at the top jumps to each sector.',p)
+p=re.sub(r'(name="claude:search" content=")[^"]*',r'\1Sectors page of the GTmec website, in Italian and English. Four industries: food, pharmaceutical, energy and water treatment, each with a large welded steel component. One TIG weld runs down the page with the scroll and joins them.',p)
 write('settori.html',p,'GTmec: sectors')
 
 body=f'''<section class="intro">
