@@ -112,7 +112,7 @@ dd{margin:0}
 .says{display:grid;margin-top:24px}
 .say{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity var(--calm),visibility var(--calm)}
 .say.on{visibility:visible;opacity:1}
-.say p{max-width:17em;font-size:var(--t4);color:var(--soft)}
+.say p{max-width:19em;font-size:var(--t4);color:var(--soft)}
 .say .link{margin-top:12px;text-decoration-line:underline;text-decoration-color:var(--arc)}
 .pipe{position:absolute;z-index:-1;left:var(--cx);top:var(--cy);width:calc(var(--r)*2.26);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;filter:drop-shadow(-18px 26px 34px rgba(10,20,32,.28))}
 .pipe img{position:absolute;inset:0;width:100%;height:100%}
@@ -144,6 +144,9 @@ dd{margin:0}
 .sector{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,6vw,96px);align-items:center;overflow:hidden}
 .sector:nth-of-type(odd)>div:first-child{order:2}
 .lead{margin-top:16px;font-size:var(--t4)}
+.nb{white-space:nowrap}
+.sector .lead{max-width:23em}
+.made{margin-top:20px;font-size:var(--t5);opacity:.78}
 .sector dl{grid-template-columns:minmax(0,1fr);gap:20px;margin:36px 0}
 .sector dt{font-size:var(--t6);opacity:.75}
 .sector dd{margin-top:4px;line-height:1.45;font-size:var(--t5);font-weight:600}

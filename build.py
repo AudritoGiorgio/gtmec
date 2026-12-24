@@ -38,13 +38,18 @@ sec=[
  [('flanged',47,40,52),('manifold',66,79,56),('flange',17,70,30)]),
 ('acque','Trattamento acque','Water treatment','Moduli, filtri e tubazioni in acciaio inox','Modules, filters and pipework in stainless steel','Scopri il trattamento acque','Explore water treatment',
  [('rack',47,40,62),('filter',84,58,42),('gaugepipe',24,80,40)])]
+# what each sector asks of a weld. Keep only what the workshop really does and checks
+NEED={'alimentare':('Saldature sanitarie a piena penetrazione, assenza di zone morte e pulibilità CIP','Full-penetration sanitary welds, zero dead legs and CIP cleanability'),
+'farmaceutico':('Saldature con flussaggio inerte, <span class="nb">micro-rugosità</span> controllata (Ra) e passivazione','Inert-gas purged welds, controlled <span class="nb">micro-roughness</span> (Ra) and passivation'),
+'energetico':('Resistenza a fatica termica, cicli di pressione e sollecitazioni strutturali continue','Resistance to thermal fatigue, pressure cycling and continuous structural loads'),
+'acque':('Tenuta alla corrosione interstiziale, ai cloruri e agli agenti chimici aggressivi','Resistance to crevice corrosion, chlorides and aggressive chemical agents')}
 def parts(ps):
     return ''.join(f'<span class="part" style="--x:{x}%;--y:{y}%;--w:{w}%"><img src="img/p-{f}.webp" width="900" height="900" alt="" loading="lazy"></span>' for f,x,y,w in ps)
 facts='\n'.join(f'<div><dt>0{n} / {t("f-"+k,*l)}</dt>{t("f-"+k+"-d",*d,"dd",' class="val"')}{t("f-"+k+"-p",*p,"dd")}</div>' for n,(k,l,d,p) in enumerate(FACTS,1))
 ANG=(-43,-14,14,43)
 on=lambda n:' on' if n==0 else ''
 NAMES=''.join(f'<li class="on-arc{on(n)}" style="--a:{ANG[n]}deg" data-a="{ANG[n]}"><i></i><a href="settori.html#{x[0]}" aria-describedby="say-{x[0]}">{t(x[0],x[1],x[2])}</a></li>' for n,x in enumerate(sec))
-SAY=''.join(f'<div class="say{on(n)}">'+t(x[0]+'-p',x[3],x[4],'p',' id="say-'+x[0]+'"')+f'<a class="link" href="settori.html#{x[0]}">'+t('go-'+x[0],x[5],x[6])+'</a></div>' for n,x in enumerate(sec))
+SAY=''.join(f'<div class="say{on(n)}">'+t(x[0]+'-p',*NEED[x[0]],'p',' id="say-'+x[0]+'"')+f'<a class="link" href="settori.html#{x[0]}">'+t('go-'+x[0],x[5],x[6])+'</a></div>' for n,x in enumerate(sec))
 # service: id, picture, name, sentence, detail label, detail
 do=[('lavorazione','mech.webp','Lavorazione e finitura','Machining and finishing','Componenti meccanici in inox, alluminio, ghisa e ferro','Mechanical components in stainless steel, aluminium, cast iron and carbon steel',('Materiali','Materials'),('Acciaio inox, alluminio, ghisa, ferro','Stainless steel, aluminium, cast iron, carbon steel')),
 ('saldatura','weld.webp','Saldatura TIG','TIG welding','Su acciaio inox, alluminio e ghisa','On stainless steel, aluminium and cast iron',('Materiali','Materials'),('Acciaio inox, alluminio, ghisa','Stainless steel, aluminium, cast iron')),
@@ -155,7 +160,7 @@ body=f'''<section class="intro">
 '''
 for n,(k,a,b,c,d,l1,l2,ps) in enumerate(sec):
     body+=f'''<section class="band {('light','dark','mid','dark')[n]} sector" id="{k}">
-<div>{t(k,a,b,'h2')}{t(k+'-p',c,d,'p',' class="lead"')}</div>
+<div>{t(k,a,b,'h2')}{t(k+'-p',*NEED[k],'p',' class="lead"')}{t(k+'-b',c,d,'p',' class="made"')}</div>
 <div class="parts" role="img" {alt('a-'+k,c,d,'aria-label')}>{parts(ps)}</div>
 </section>
 '''
