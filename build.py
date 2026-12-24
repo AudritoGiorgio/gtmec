@@ -27,7 +27,7 @@ N=lambda p:''.join(t(p+i,a,b,'a',f' href="{URL(i)}"') for i,a,b in nav)
 LOGO='<a class="logo" href="index.html" aria-label="GTmec"><b>GT<small>MEC.</small></b></a>'
 # hero: one automatic animation in a loop, from the drawing to the plant. Each layer shows what is built and, as lines, what is still missing
 LAYERS=('draw','frame','pipes','tanks','filters','plant')
-pics=''.join(f'<div class="l-{n}"><img src="img/b-{n}.webp" alt="">'+(f'<img src="img/b-{n}.svg" alt="">' if n!='plant' else '')+'</div>' for n in LAYERS)
+pics=''.join(f'<div class="l-{n}"><img src="img/c-{n}.webp" alt="">'+(f'<img src="img/c-{n}.svg" alt="">' if n!='plant' else '')+'</div>' for n in LAYERS)
 # sector: id, name, what we build, link, parts (image, x %, y %, width %)
 sec=[
 ('alimentare','Alimentare','Food','Serbatoi, tramogge e curve saldate in acciaio inox','Tanks, hoppers and welded elbows in stainless steel','Scopri il settore alimentare','Explore the food sector',
@@ -53,7 +53,7 @@ SAY=''.join(f'<div class="say{on(n)}">'+t(x[0]+'-p',*NEED[x[0]],'p',' id="say-'+
 # service: id, picture, name, sentence, detail label, detail
 do=[('lavorazione','mech.webp','Lavorazione e finitura','Machining and finishing','Componenti meccanici in inox, alluminio, ghisa e ferro','Mechanical components in stainless steel, aluminium, cast iron and carbon steel',('Materiali','Materials'),('Acciaio inox, alluminio, ghisa, ferro','Stainless steel, aluminium, cast iron, carbon steel')),
 ('saldatura','weld.webp','Saldatura TIG','TIG welding','Su acciaio inox, alluminio e ghisa','On stainless steel, aluminium and cast iron',('Materiali','Materials'),('Acciaio inox, alluminio, ghisa','Stainless steel, aluminium, cast iron')),
-('costruzione','tank2.webp','Costruzione','Construction','Dal disegno alla messa in opera','From drawing to installation',('Costruiamo','We build'),('Componenti, strutture e tubazioni','Components, frames and pipework'))]
+('costruzione','tank3.webp','Costruzione','Construction','Dal disegno alla messa in opera','From drawing to installation',('Costruiamo','We build'),('Componenti, strutture e tubazioni','Components, frames and pipework'))]
 PIC={'lavorazione':('Flange lavorate in acciaio inox','Machined stainless steel flanges'),'saldatura':('Primo piano di un cordone di saldatura TIG su acciaio inox','Close-up of a TIG weld bead on stainless steel'),'costruzione':('Serbatoio, pompe e tubazioni in acciaio inox','Stainless steel tank, pumps and pipework')}
 INFO=''.join(f"<div>{t('c'+k,x,y,'dt')}<dd>{v}</dd></div>" for k,x,y,v in(
  ('tel','Telefono','Phone',COMPANY['tel'] and f'<a href="tel:{re.sub(r"[^+0-9]","",COMPANY["tel"])}">{COMPANY["tel"]}</a>'),
@@ -130,7 +130,7 @@ h=f'''<!DOCTYPE html>
 </section>
 
 {HOMEPROJ}<section class="band dark visit" id="contatti">
-<img class="back" loading="lazy" src="img/pipes2.webp" alt="">
+<img class="back" loading="lazy" src="img/pipes3.webp" alt="">
 {t('con','Contatti','Contact','h2',' class="sr"')}
 <div class="card"><div class="logo" role="img" aria-label="GTmec"><b>GT<small>MEC.</small></b></div>
 {INFO}
