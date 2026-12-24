@@ -73,6 +73,41 @@ group(arc, n => { mark(arc, n); mark(says, n); $('.sectors').style.setProperty('
 const svc = $$('.svc');
 group(svc, n => mark(svc, n), .5);
 
+// company facts: the scroll draws the dimensions from the first to the last. Once the first has begun, if the scroll stops the drawing goes on by itself
+const facts = $('.facts');
+if (facts && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const items = [...facts.children], size = items.length;
+  const box = e => e.getBoundingClientRect(), keep = v => Math.max(0, Math.min(1, v));
+  const inRow = () => box(items[0]).top === box(items[size - 1]).top;
+  // where the scroll has brought the drawing, from 0 to 1
+  const reached = () => inRow() ? keep((innerHeight * .8 - box(facts).top) / (innerHeight * .45)) : keep((innerHeight * .85 - box(facts).top) / facts.offsetHeight);
+  // how far it may go by itself: all of a row, or the facts at least half in view when they are one under the other
+  const limit = () => inRow() ? 1 : items.filter(e => box(e).top + box(e).height / 2 < innerHeight).length / size;
+  let done = 0, speed = 0, before = 0, moved = 0, busy = false;
+  const show = () => items.forEach((e, i) => e.style.setProperty('--q', keep(done * size - i).toFixed(4)));
+  function go(now) {
+    const dt = Math.min(.05, (now - before) / 1000), gap = reached() - done;
+    before = now;
+    let want = Math.max(0, Math.min(1.2, gap * 6));
+    const rest = now - moved > 160, left = limit() - done, alone = done > 0 && box(facts).bottom > 0 && left > .001;
+    if (rest && alone) want = Math.max(want, Math.min(.3, left * 5 + .02));
+    speed += (want - speed) * (1 - Math.exp(-dt * 8));
+    done = Math.min(1, done + speed * dt);
+    if (rest && !alone && gap <= .001) { speed = 0; busy = false; }
+    if (done > .999) { facts.classList.remove('draws'); items.forEach(e => e.style.removeProperty('--q')); removeEventListener('scroll', wake); removeEventListener('resize', wake); return; }
+    show();
+    if (busy) requestAnimationFrame(go);
+  }
+  function wake() {
+    moved = performance.now();
+    if (!busy) { busy = true; before = moved; requestAnimationFrame(go); }
+  }
+  if (reached() < 1) {
+    facts.classList.add('draws'); show(); wake();
+    addEventListener('scroll', wake, { passive: true }); addEventListener('resize', wake);
+  }
+}
+
 // on scroll: solid header, and the sector or service in view
 let queued = false;
 function draw() {
