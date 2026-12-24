@@ -35,9 +35,8 @@ menu.addEventListener('click', () => open(!head.classList.contains('open')));
 $$('header nav a').forEach(a => a.addEventListener('click', () => open(false)));
 addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
 
-// sectors: the point runs along the weld to the sector in use; on touch screens it follows the scroll
-const hover = matchMedia('(hover: hover)');
-const ring = $('.sectors'), arc = $$('.on-arc'), says = $$('.say');
+// sectors: the point runs along the weld to the sector in use. It follows the scroll; the mouse and the keyboard can choose too
+const run = $('.run'), ring = $('.sectors'), arc = $$('.on-arc'), says = $$('.say');
 function pick(n) {
   if (arc[n].classList.contains('on')) return;
   [arc, says].forEach(l => l.forEach((e, i) => e.classList.toggle('on', i === n)));
@@ -56,14 +55,22 @@ svc.forEach(li => {
   li.addEventListener('focusin', on);
 });
 
-// on scroll: solid header, and the sector in view on touch screens
-let queued = false;
+// the sector for this scroll position: a quarter of the way each while the section holds still, otherwise the name nearest the reading line
+function step() {
+  const way = run.offsetHeight - ring.offsetHeight;
+  if (way > 4) return Math.max(0, Math.min(3, Math.floor((ring.getBoundingClientRect().top - run.getBoundingClientRect().top) / way * 4)));
+  const q = arc.map(a => Math.abs(a.getBoundingClientRect().top - innerHeight * .62));
+  return q.indexOf(Math.min(...q));
+}
+
+// on scroll: solid header, and the sector in view
+let queued = false, now = 0;
 function draw() {
   queued = false;
   head.classList.toggle('on', scrollY > 40);
-  if (ring && !hover.matches) {
-    const q = arc.map(a => Math.abs(a.getBoundingClientRect().top - innerHeight * .62));
-    pick(q.indexOf(Math.min(...q)));
+  if (ring) {
+    const n = step();
+    if (n !== now) pick(now = n);
   }
 }
 const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };

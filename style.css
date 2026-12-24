@@ -106,7 +106,8 @@ dd{margin:0}
 .facts dd{color:var(--soft);line-height:1.5;text-wrap:pretty}.facts .val{color:var(--deep);line-height:1.06}
 
 /* sectors: the weld around a pipe is the leading line, names sit along the curve */
-.sectors{--h:clamp(600px,100svh,1100px);--r:min(var(--h)*.54,37vw);--cx:min(103vw,100% + 60px);--cy:calc(50% + 34px);height:var(--h);padding:0;overflow:hidden;background:var(--light);isolation:isolate}
+.run{--h:clamp(600px,100svh,1100px);background:var(--light)}
+.sectors{--r:min(var(--h)*.54,37vw);--cx:min(103vw,100% + 60px);--cy:calc(50% + 34px);height:var(--h);padding:0;overflow:hidden;background:var(--light);isolation:isolate}
 .talk{position:absolute;left:var(--gap);top:var(--cy);transform:translateY(-50%);width:min(40vw,560px)}
 .says{display:grid;margin-top:24px}
 .say{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity var(--calm),visibility var(--calm)}
@@ -124,6 +125,12 @@ dd{margin:0}
 .on-arc.on span{background-size:100% 4px}
 .mark{position:absolute;left:var(--cx);top:var(--cy);width:0;height:0;transform:rotate(calc(var(--at)*-1deg));transition:transform var(--slow);pointer-events:none}
 .mark::after{content:"";right:var(--r);top:0;width:24px;height:24px;margin:-12px;background:var(--arc)}
+
+/* wide screens: the section holds still while the scroll goes through the four sectors */
+@media(min-width:821px) and (min-height:600px){
+.run{height:calc(var(--h) + 160svh)}
+.sectors{position:sticky;top:max(0px,(100svh - var(--h))/2)}
+}
 
 /* parts on the Settori page */
 .part{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1;transform:translate(-50%,-50%)}

@@ -105,7 +105,8 @@ h=f'''<!DOCTYPE html>
 </dl>
 </section>
 
-<section class="band sectors" id="settori" style="--at:-43">
+<section class="run" id="settori">
+<div class="band sectors" style="--at:-43">
 <div class="pipe" aria-hidden="true"><img src="img/pipe.webp" width="1800" height="1800" alt="" loading="lazy"></div>
 <div class="talk">
 {t('sec','Dove la saldatura conta','Where welding matters','h2')}
@@ -113,6 +114,7 @@ h=f'''<!DOCTYPE html>
 </div>
 <ul>{NAMES}</ul>
 <b class="mark" aria-hidden="true"></b>
+</div>
 </section>
 
 <section class="band light services" id="servizi">
