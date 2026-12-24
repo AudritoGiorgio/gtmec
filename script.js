@@ -2,6 +2,8 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const EN = JSON.parse($('#en').textContent), IT = { title: document.title };
 $$('[data-t]').forEach(e => { IT[e.dataset.t] = e.innerHTML; });
+const name = e => e.tagName === 'IMG' ? 'alt' : 'aria-label';
+$$('[data-a]').forEach(e => { if (!e.dataset.a.startsWith('-') && isNaN(e.dataset.a)) IT[e.dataset.a] = e.getAttribute(name(e)); });
 let lang = 'it', step = 2;
 
 // hero: one step at a time, from drawing to metal
@@ -13,7 +15,6 @@ function show(n) {
   const names = EN.steps[lang === 'en' ? 1 : 0];
   pics.forEach((d, i) => d.classList.toggle('on', i === n));
   btns.forEach((b, i) => { b.classList.toggle('done', i <= n); b.setAttribute('aria-pressed', i === n); b.setAttribute('aria-label', names[i]); });
-  $('#lab').textContent = lang === 'en' ? (n ? `Step ${n} of 4.` : 'Start.') : (n ? `Passo ${n} di 4.` : 'Partenza.');
   $('#txt').textContent = names[n];
 }
 btns.forEach((b, i) => b.addEventListener('click', () => show(i)));
@@ -24,6 +25,7 @@ function setLang(l) {
   lang = l; document.documentElement.lang = l;
   const D = l === 'en' ? EN : IT;
   $$('[data-t]').forEach(e => { e.innerHTML = D[e.dataset.t]; });
+  $$('[data-a]').forEach(e => { if (D[e.dataset.a]) e.setAttribute(name(e), D[e.dataset.a]); });
   document.title = D.title;
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
   show(step);
@@ -39,8 +41,8 @@ menu.addEventListener('click', () => open(!head.classList.contains('open')));
 $$('header nav a').forEach(a => a.addEventListener('click', () => open(false)));
 addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
 
-// sectors: the green point runs along the weld to the sector in use; on touch screens it follows the scroll
-const calm = matchMedia('(prefers-reduced-motion: reduce)'), hover = matchMedia('(hover: hover)');
+// sectors: the point runs along the weld to the sector in use; on touch screens it follows the scroll
+const hover = matchMedia('(hover: hover)');
 const ring = $('.sectors'), arc = $$('.on-arc'), says = $$('.say');
 function pick(n) {
   if (arc[n].classList.contains('on')) return;
@@ -60,26 +62,7 @@ svc.forEach(li => {
   li.addEventListener('focusin', on);
 });
 
-// parts drift with the pointer, near ones more than far ones
-$$('.sector').forEach(area => {
-  let tx = 0, ty = 0, x = 0, y = 0, on = false;
-  const step = () => {
-    x += (tx - x) * .09; y += (ty - y) * .09;
-    area.style.setProperty('--mx', x.toFixed(4)); area.style.setProperty('--my', y.toFixed(4));
-    on = Math.abs(tx - x) + Math.abs(ty - y) > .002;
-    if (on) requestAnimationFrame(step);
-  };
-  const go = (a, b) => { tx = a; ty = b; if (!on) { on = true; requestAnimationFrame(step); } };
-  area.addEventListener('pointermove', e => {
-    if (e.pointerType === 'touch' || calm.matches) return;
-    const r = area.getBoundingClientRect();
-    go((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1);
-  });
-  area.addEventListener('pointerleave', () => go(0, 0));
-});
-
-// projects: the plant and its detail move at different speeds
-const work = $('.work');
+// on scroll: solid header, and the sector in view on touch screens
 let queued = false;
 function draw() {
   queued = false;
@@ -88,9 +71,6 @@ function draw() {
     const q = arc.map(a => Math.abs(a.getBoundingClientRect().top - innerHeight * .62));
     pick(q.indexOf(Math.min(...q)));
   }
-  if (!work || calm.matches) return;
-  const r = work.getBoundingClientRect(), q = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-  if (Math.abs(q) < 1.2) work.style.setProperty('--q', (Math.max(-1, Math.min(1, -q))).toFixed(3));
 }
 const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
 addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
