@@ -59,11 +59,6 @@ INFO=''.join(f"<div>{t('c'+k,x,y,'dt')}<dd>{v}</dd></div>" for k,x,y,v in(
 INFO=f'<dl>{INFO}</dl>' if INFO else t('soon','Recapiti in aggiornamento','Contact details coming soon','p',' class="soon"')
 ROBOTS='' if PUBLIC else '\n<meta name="robots" content="noindex">'
 QUOTE=('Richiedete un preventivo','Request a quote')
-END=f"""<section class="band light end">
-{t('talk','Parliamo del vostro impianto','Let’s talk about your plant','h2')}
-{t('send',*QUOTE,'a',' class="btn" href="contatti.html"')}
-</section>
-"""
 HOMEPROJ=f'''<section class="band mid work" id="progetti">
 <div class="far"><img loading="lazy" src="img/{PROJECTS[0][0]}" alt="{PROJECTS[0][1]}"></div>
 <div class="near"><img loading="lazy" src="img/detail.webp" {alt('a-weld','Primo piano di una saldatura TIG su una curva di tubo in acciaio inox','Close-up of a TIG weld on a stainless steel elbow')}></div>
@@ -173,23 +168,93 @@ p=p.replace('<title>GTmec: dal disegno all’impianto</title>','<title>GTmec: i 
 p=re.sub(r'(name="claude:search" content=")[^"]*',r'\1Sectors page of the GTmec website, in Italian and English. Four industries: food, pharmaceutical, energy and water treatment, each with a large welded steel component. One TIG weld runs down the page with the scroll and joins them.',p)
 write('settori.html',p,'GTmec: sectors')
 
-body=f'''<section class="intro">
-{t('sv','Servizi','Services','h1')}
-{t('svp','Un solo fornitore, dal componente finito all’impianto in opera','One supplier, from the finished component to the installed plant','p')}
-{'<nav aria-label="Servizi / Services">'+''.join(t('h-'+x[0],x[2],x[3],'a',f' href="#{x[0]}"') for x in do)+'</nav>'}
+# Servizi: the journey of one joint. The scroll closes the pipe, fills it with argon and welds it
+def pic(f,w,h,sizes,k=None,it='',en='',small=1280,eager=False,cls=''):
+    a=alt(k,it,en) if k else 'alt=""'
+    return f'<img{f' class="{cls}"' if cls else ''} src="img/{f}.webp" srcset="img/{f}-{small}.webp {small}w, img/{f}.webp {w}w" sizes="{sizes}" width="{w}" height="{h}"{"" if eager else ' loading="lazy"'} {a}>'
+def notes(k,rows,cls):return f'<ol class="{cls}">'+''.join(f'<li>{t(f"{k}{n}",x[0],x[2],"strong")}{t(f"{k}{n}p",x[1],x[3],"span")}</li>' for n,x in enumerate(rows))+'</ol>'
+PREP=[('Taglio a squadro','I due bordi si toccano su tutto il giro','Square cut','The two edges touch all the way round'),
+('Sbavatura e pulizia','Si tolgono bava, olio e polvere, che sporcano il bagno','Deburring and cleaning','Burrs, oil and dust are removed, because they dirty the weld pool'),
+('Allineamento','I pezzi si fissano con piccoli punti di saldatura','Alignment','The pieces are held by small tack welds')]
+PURGE=[('Chiudere','Due tamponi isolano il tratto di tubo intorno al giunto','Close','Two plugs isolate the pipe around the joint'),
+('Riempire','L’argon entra dal basso, perché pesa più dell’aria','Fill','Argon enters from below, because it is heavier than air'),
+('Espellere','L’aria esce dall’alto, spinta dall’argon','Push out','Air leaves from above, pushed by the argon'),
+('Saldare','Il gas continua a scorrere finché il cordone si raffredda','Weld','Gas keeps flowing until the bead has cooled')]
+TIG=[('Elettrodo di tungsteno','Porta l’arco e non si consuma','Tungsten electrode','Carries the arc and is not consumed'),
+('Argon','Scende dall’ugello e tiene lontana l’aria','Argon','Flows from the nozzle and keeps air away'),
+('Arco elettrico','Fonde i bordi in un punto piccolo e preciso','Electric arc','Melts the edges in a small, precise spot'),
+('Bagno di fusione','Il metallo liquido unisce i due pezzi','Weld pool','The liquid metal joins the two pieces'),
+('Bacchetta d’apporto','Aggiunge metallo quando il giunto lo richiede','Filler rod','Adds metal when the joint needs it'),
+('Cordone','Il metallo solidificato, a onde regolari','Weld bead','The solid metal, with even ripples')]
+ORB=[('Tubo','Resta fermo per tutta la saldatura','Tube','Stays still during the whole weld'),
+('Anello rotante','Porta l’elettrodo intorno al tubo','Rotating ring','Carries the electrode around the tube'),
+('Elettrodo','Compie il giro completo a distanza costante','Electrode','Makes a full turn at a constant distance'),
+('Camera chiusa','Piena di argon, protegge il giunto da ogni lato','Closed chamber','Full of argon, it protects the joint on every side'),
+('Cordone','Si chiude sul punto di partenza','Weld bead','Closes on its starting point')]
+PIECES=[('sheet','Lamiere','Giunti testa a testa, d’angolo e a T. Punti di fissaggio e tratti alternati limitano la deformazione.','Sheet metal','Butt, corner and T joints. Tack welds and alternating runs limit distortion.','Cordoni d’angolo TIG tra tre lamiere in acciaio inox','TIG fillet welds between three stainless steel sheets'),
+('pipes','Tubi','Giunti tra tubi, curve, flange e innesti. Piena penetrazione, con argon anche all’interno.','Pipes','Joints between pipes, elbows, flanges and branches. Full penetration, with argon on the inside too.','Tubo in acciaio inox con un giunto testa a testa, un innesto e una flangia saldati','Stainless steel pipe with a welded butt joint, branch and flange'),
+('frame','Telai','Nodi di tubolari e profili. Misure e squadro si fissano prima di chiudere i cordoni.','Frames','Joints of square tubes and profiles. Dimensions and squareness are set before the beads are closed.','Nodo di un telaio in tubolare quadro con fazzoletto e piastra saldati','Corner of a square tube frame with a welded gusset')]
+FINISH=[('satin','Satinatura','Abrasivi fini passati in una sola direzione tolgono i segni di lavorazione e danno una grana uniforme.','Per superfici a vista o da pulire spesso','Satin finish','Fine abrasives, moved in one direction, remove machining marks and leave an even grain.','For visible surfaces, or surfaces cleaned often'),
+('pick','Decapaggio chimico','Una soluzione acida scioglie gli ossidi e gli aloni lasciati dal calore. Dopo il risciacquo l’inox torna a proteggersi dalla corrosione.','Dopo la saldatura dell’acciaio inox','Chemical pickling','An acid solution dissolves the oxides and stains left by heat. After rinsing, stainless steel protects itself from corrosion again.','After welding stainless steel'),
+('blast','Sabbiatura','Un getto di abrasivo pulisce tutta la superficie e la rende opaca. Per l’inox si usa abrasivo che non ha mai toccato il ferro.','Per pezzi grandi, forme complesse o come fondo per la vernice','Sandblasting','A jet of abrasive cleans the whole surface and makes it matt. For stainless steel the abrasive must never have touched iron.','For large pieces, complex shapes, or as a base for paint')]
+STEPS=[('preparazione','Preparazione','Preparation'),('flussaggio','Flussaggio','Purging'),('saldatura','Saldatura TIG','TIG welding'),('finitura','Finitura','Finishing')]
+WIDE='(max-width:760px) 210vw, 100vw'
+# where each part of the torch is in the photo, and where its number stands (2400 x 1300)
+SPOTS=[((1117,745),(800,665)),((1040,470),(740,470)),((1140,812),(1400,930)),((1090,890),(1090,1090)),((1600,824),(1600,1005)),((640,818),(640,1005))]
+RING=[(1,(516,730),(62,790)),(2,(428,545),(62,480)),(4,(910,578),(1338,480)),(5,(904,745),(1338,790))]
+def spot(n,p,q):
+    dx,dy=q[0]-p[0],q[1]-p[1];d=(dx*dx+dy*dy)**.5
+    return f'<g><path d="M{p[0]} {p[1]}L{q[0]} {q[1]}"/><circle class="end" cx="{p[0]}" cy="{p[1]}" r="5"/><circle cx="{q[0]}" cy="{q[1]}" r="30"/><text x="{q[0]}" y="{q[1]}">{n}</text></g>'
+LAY=lambda f,cls:pic(f,2560,800,WIDE,cls=cls,eager=cls in('l-left','l-right'))
+body=f"""<section class="dark joint">
+<i id="preparazione"></i><i id="flussaggio"></i>
+<div class="hold">
+<div class="tell">{t('sv','Servizi','Services','h1')}
+{t('svp','Saldatura TIG manuale e orbitale su lamiere, tubi e telai, fino alla finitura della superficie','Manual and orbital TIG welding of sheet metal, pipes and frames, through to the surface finish','p',' class="lead"')}
+<nav aria-label="Servizi / Services">{''.join(t('h-'+k,x,y,'a',f' href="#{k}"') for k,x,y in STEPS)}</nav></div>
+{notes('pr',PREP,'say3')}
+<div class="tube" role="img" {alt('a-joint','Due tubi in acciaio inox accostati. In sezione si vedono i due tamponi, l’argon che riempie il tubo e il cordone TIG sul giunto','Two stainless steel pipes brought together. The section shows the two plugs, the argon filling the pipe and the TIG bead on the joint','aria-label')}>
+{LAY('j-left','l-left')}{LAY('j-right','l-right')}{LAY('j-tack','l-tack')}{LAY('j-open','l-open')}{LAY('j-weld','l-weld')}{LAY('j-gas','l-gas')}{LAY('j-done','l-done')}
+{pic('j-torch',1280,800,'(max-width:760px) 105vw, 50vw',small=640,cls='l-torch')}<i class="glow"></i></div>
+<div class="tell two">{t('fl','Flussaggio nei tubi','Purging inside pipes','h2')}
+{t('flp','Mentre si salda all’esterno, l’argon riempie il tubo. Senza ossigeno il rovescio del cordone non si ossida e la parete interna resta liscia.','While the outside is welded, argon fills the pipe. Without oxygen the back of the bead does not oxidise and the inner wall stays smooth.','p',' class="lead"')}</div>
+{notes('pu',PURGE,'say4')}
+</div>
 </section>
-'''
-for n,x in enumerate(do):
-    body+=f'''<section class="band {('light','dark','mid')[n]} sector" id="{x[0]}">
-<div>{t('v-'+x[0],x[2],x[3],'h2')}{t('v-'+x[0]+'-p',x[4],x[5],'p',' class="lead"')}
-<dl><div>{t('w-'+x[0],*x[6],'dt')}{t('w-'+x[0]+'-d',*x[7],'dd')}</div></dl></div>
-<img class="shot" loading="lazy" src="img/{x[1]}" {alt('a-'+x[0],*PIC[x[0]])}>
+<section class="dark torch" id="saldatura">
+<div class="view">{pic('s-tig',2400,1300,'(max-width:760px) 200vw, 100vw','a-tig','Saldatura TIG vista da vicino: torcia, arco, bagno di fusione, bacchetta d’apporto e cordone','Close view of TIG welding: torch, arc, weld pool, filler rod and bead',small=1400)}
+<svg class="spots" viewBox="0 0 2400 1300" aria-hidden="true">{''.join(spot(n+1,*x) for n,x in enumerate(SPOTS))}</svg></div>
+<div class="tell">{t('ti','Saldatura TIG','TIG welding','h2')}
+{t('tip','L’arco nasce tra un elettrodo di tungsteno e il pezzo. Un flusso di argon protegge il metallo fuso dall’aria, così il cordone resta compatto e pulito.','The arc forms between a tungsten electrode and the workpiece. A flow of argon protects the molten metal from the air, so the bead stays sound and clean.','p',' class="lead"')}</div>
+{notes('tg',TIG,'parts')}
 </section>
-'''
-body+=END
+<section class="band light pieces">
+{t('pz','Lamiere, tubi e telai','Sheet metal, pipes and frames','h2')}
+<ul>{''.join(f'<li>{pic("s-"+k,1400,1050,"(max-width:760px) 100vw, 32vw","a-"+k,x,y,small=700)}{t("z-"+k,a,c,"h3")}{t("z-"+k+"-p",b,d,"p")}</li>' for k,a,b,c,d,x,y in PIECES)}</ul>
+</section>
+<section class="dark orbital" id="orbitale">
+{pic('s-orb',1280,1600,'(max-width:760px) 100vw, 46vw','a-orb','Testa di saldatura orbitale chiusa intorno a un tubo in acciaio inox','Orbital welding head closed around a stainless steel tube',small=800,cls='view')}
+<div class="tell">{t('or','Orbitale, quando il tubo si ripete','Orbital, when the tube repeats','h2')}
+{t('orp','Una testa chiusa blocca il tubo e fa girare l’elettrodo intorno al giunto. Corrente e velocità seguono un programma, quindi ogni cordone è uguale al precedente.','A closed head clamps the tube and turns the electrode around the joint. Current and speed follow a program, so every bead matches the one before.','p',' class="lead"')}</div>
+<div class="turn" role="img" {alt('a-turn','La testa orbitale aperta, vista di fronte: l’anello porta l’elettrodo intorno al tubo e il cordone si chiude','The orbital head opened, seen from the front: the ring carries the electrode around the tube and the bead closes','aria-label')}>
+{pic('o-body',1400,1400,'(max-width:760px) 100vw, 44vw',small=700)}{pic('o-bead',1400,1400,'(max-width:760px) 100vw, 44vw',small=700,cls='o-bead')}{pic('o-rot',1400,1400,'(max-width:760px) 100vw, 44vw',small=700,cls='o-rot')}
+<svg class="spots" viewBox="0 0 1400 1400" aria-hidden="true">{''.join(spot(*x) for x in RING)}</svg><i></i><b>3</b></div>
+{notes('ob',ORB,'parts')}
+</section>
+<section class="band light finish" id="finitura">
+<div class="tell">{t('fi','Finitura','Finishing','h2')}
+{t('fip','Il calore lascia ossidi e aloni intorno al cordone. La finitura li toglie e dà alla superficie l’aspetto e la pulibilità richiesti.','Heat leaves oxides and stains around the bead. Finishing removes them and gives the surface the look and cleanability it needs.','p',' class="lead"')}</div>
+<div class="tube" role="img" {alt('a-fin','Un tubo con tre saldature: prima con gli aloni del calore, poi satinato, decapato e sabbiato','A pipe with three welds: first with heat stains, then satin finished, pickled and sandblasted','aria-label')}>{LAY('f-raw','')}{''.join(LAY('f-'+x[0],'f-'+x[0]) for x in FINISH)}</div>
+<ul>{''.join(f'<li>{pic("m-"+k,1200,924,"(max-width:760px) 100vw, 32vw","a-m-"+k,"Superficie da vicino: "+a.lower(),"Surface close-up: "+c.lower(),small=600)}{t("f-"+k,a,c,"h3")}{t("f-"+k+"-p",b,d,"p")}{t("f-"+k+"-u",u,v,"p"," class=use")}</li>' for k,a,b,u,c,d,v in FINISH)}</ul>
+</section>
+<section class="band mid also">
+{t('al','Lavorazione e costruzione','Machining and construction','h2')}
+<ul>{''.join(f'<li id="{x[0]}"><img loading="lazy" src="img/{x[1]}" {alt("a-"+x[0],*PIC[x[0]])}>{t("v-"+x[0],x[2],x[3],"h3")}{t("v-"+x[0]+"-p",x[4],x[5],"p")}</li>' for x in do if x[0]!='saldatura')}</ul>
+</section>
+"""
 p=h[:h.index('<main>')+6]+body+h[h.index('</main>'):]
-p=p.replace('<title>GTmec: dal disegno all’impianto</title>','<title>GTmec: i servizi</title>').replace('href="#azienda">Vai','href="#lavorazione">Vai')
-p=re.sub(r'(name="claude:search" content=")[^"]*',r'\1Services page of the GTmec website, in Italian and English: machining and finishing of mechanical components, TIG welding, construction from drawing to installation. Each service has a large steel photo and its materials.',p)
+p=p.replace('<title>GTmec: dal disegno all’impianto</title>','<title>GTmec: i servizi</title>').replace('href="#azienda">Vai','href="#preparazione">Vai')
+p=re.sub(r'(name="claude:search" content=")[^"]*',r'\1Services page of the GTmec website, in Italian and English: the journey of one welded joint. Preparation, argon purging inside pipes, manual TIG welding of sheet metal, pipes and frames, orbital TIG welding, then satin finish, chemical pickling and sandblasting. The scroll closes the pipe, fills it with argon and welds it.',p)
 write('servizi.html',p,'GTmec: services')
 
 if PROJECTS:

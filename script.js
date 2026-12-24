@@ -157,6 +157,65 @@ if (stage && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   stage.classList.add('welding'); follows.push(follow);
 }
 
+// Servizi page. One value for each scene follows the scroll, a little softened
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, keep = v => Math.max(0, Math.min(1, v));
+const part = (p, a, b) => { const v = keep((p - a) / (b - a)); return v * v * (3 - 2 * v); };
+function glide(where, show) {
+  let now = null, want = 0, before = 0, busy = false;
+  function go(time) {
+    const dt = Math.min(.05, (time - before) / 1000);
+    before = time;
+    now += (want - now) * (1 - Math.exp(-dt * 8));
+    if (Math.abs(want - now) < .0004) { now = want; busy = false; }
+    show(now);
+    if (busy) requestAnimationFrame(go);
+  }
+  follows.push(() => {
+    want = where();
+    if (now === null) return show(now = want);
+    if (now !== want && !busy) { busy = true; before = performance.now(); requestAnimationFrame(go); }
+  });
+}
+
+// the pipe closes, the argon enters, the weld appears
+const joint = $('.joint');
+if (joint && !calm) {
+  const [first, second] = $$('.tell', joint), [prep, purge] = $$('ol', joint), light = (list, n) => [...list.children].forEach((e, i) => e.classList.toggle('on', i === n));
+  joint.classList.add('plays');
+  glide(() => keep(-joint.getBoundingClientRect().top / (joint.offsetHeight - innerHeight)), p => {
+    const at = p > .6 ? 3 : p > .5 ? 2 : p > .36 ? 1 : 0, set = (k, v) => joint.style.setProperty('--' + k, v.toFixed(4));
+    set('close', part(p, .02, .15)); set('tack', part(p, .145, .165)); set('open', part(p, .23, .34)); set('gas', part(p, .36, .6));
+    const enter = part(p, .6, .67), leave = part(p, .83, .89);
+    set('in', enter - leave); set('arc-on', part(p, .67, .685) - part(p, .81, .825)); set('weld', part(p, .68, .82)); set('shut', part(p, .88, .97));
+    first.classList.toggle('gone', p > .21); prep.classList.toggle('gone', p > .21);
+    second.classList.toggle('off', p < .24); purge.classList.toggle('off', p < .24);
+    light(prep, p < .05 ? 0 : p < .13 ? 1 : 2); light(purge, at);
+  });
+}
+
+// the parts of the torch light up one after the other; the mouse can choose one
+const torch = $('.torch');
+if (torch) {
+  const spots = $$('g', torch), parts = $$('.parts li', torch), shot = $('.view', torch), choose = n => { mark(spots, n); mark(parts, n); };
+  let now = -1;
+  follows.push(() => {
+    const r = shot.getBoundingClientRect(), n = Math.floor(keep((innerHeight * .75 - r.top - r.height * .3) / (innerHeight * .75)) * 6.99) - 1;
+    if (n !== now) choose(now = n);
+  });
+  parts.forEach((e, n) => e.addEventListener('pointerenter', () => choose(n)));
+}
+
+// the electrode goes once around the tube
+const turn = $('.turn');
+if (turn && !calm) glide(() => { const r = turn.getBoundingClientRect(); return keep((innerHeight * .72 - r.top) / (innerHeight * .72)); }, p => {
+  turn.style.setProperty('--a', `${(p * 360).toFixed(2)}deg`);
+  turn.style.setProperty('--lit', (part(p, .005, .03) - part(p, .97, .995)).toFixed(3));
+});
+
+// the finishes clean the pipe from left to right
+const clean = $('.finish .tube');
+if (clean && !calm) glide(() => { const r = clean.getBoundingClientRect(); return keep((innerHeight * .88 - r.top - r.height / 2) / (innerHeight * .4)); }, p => clean.style.setProperty('--done', p.toFixed(4)));
+
 // on scroll: solid header, and the sector or service in view
 let queued = false;
 function draw() {
