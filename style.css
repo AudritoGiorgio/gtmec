@@ -54,6 +54,12 @@ nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
 .pic .on{opacity:1}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 50%}
 h1{font-size:var(--t1);line-height:1}
+/* the logo is the title of the first screen; the one in the header appears on scroll */
+.hero h1{align-self:flex-start;gap:.12em;font-size:clamp(88px,8.6vw,148px)}
+.hero h1 b{font-size:1em;letter-spacing:-.025em;gap:.04em}
+.hero h1::after{height:.1em}
+header .logo{transition:opacity var(--calm),visibility var(--calm)}
+body:has(.hero) header:not(.on,.open) .logo{opacity:0;visibility:hidden}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(10,20,32,.88),rgba(10,20,32,0)) 0 0/100% 130px no-repeat,radial-gradient(ellipse 38% 42% at 13% 27%,rgba(10,20,32,.93) 45%,rgba(10,20,32,0))}
 .sub{margin-top:20px;max-width:17em;font-size:var(--t4);line-height:1.4;color:var(--light)}
 .steps{margin-top:auto;width:min(100%,440px);display:grid;gap:12px;font-size:var(--t5)}

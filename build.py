@@ -81,7 +81,7 @@ h=f'''<!DOCTYPE html>
 </header>
 <main>
 <section class="hero">
-<h1>{t('slogan','Dal disegno<br>all’impianto','From drawing<br>to plant')}</h1>
+<h1 class="logo" aria-label="GTmec"><b>GT<small>MEC.</small></b></h1>
 {t('sub','Componenti, strutture e tubazioni in acciaio inox per l’industria','Stainless steel components, frames and pipework for industry','p',' class="sub"')}
 <div class="pic" role="img" {alt('a-hero','Un impianto con serbatoi, pompe e tubazioni in acciaio inox che passa dal disegno al metallo','A plant with stainless steel tanks, pumps and pipework, going from drawing to metal','aria-label')}>{pics}</div>
 <div class="steps">
