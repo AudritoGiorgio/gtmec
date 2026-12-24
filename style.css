@@ -64,10 +64,10 @@ body:has(.hero) header:not(.on,.open) .logo{opacity:0;visibility:hidden}
 .hero>.btn{margin-top:auto;align-self:flex-start}
 
 /* the plant builds itself: the frame from the ground up, the pipes from left to right, then tanks, filters, pumps and cables */
-@property --r{syntax:"<percentage>";inherits:false;initial-value:-20%}
+@property --hole{syntax:"<percentage>";inherits:false;initial-value:-20%}
 .l-frame,.l-tanks,.l-plant{--m:linear-gradient(to top,#000 45%,transparent 55%) 0 0/100% 222% no-repeat;-webkit-mask:var(--m);mask:var(--m)}
 .l-pipes{--m:linear-gradient(to right,#000 45%,transparent 55%) 100% 0/222% 100% no-repeat;-webkit-mask:var(--m);mask:var(--m)}
-.l-filters{-webkit-mask:radial-gradient(circle at 46% 62%,#000 var(--r),transparent calc(var(--r) + 20%));mask:radial-gradient(circle at 46% 62%,#000 var(--r),transparent calc(var(--r) + 20%))}
+.l-filters{-webkit-mask:radial-gradient(circle at 46% 62%,#000 var(--hole),transparent calc(var(--hole) + 20%));mask:radial-gradient(circle at 46% 62%,#000 var(--hole),transparent calc(var(--hole) + 20%))}
 /* what is still missing stays as a faint drawing */
 .pic div:not(.l-draw) img+img{opacity:.2}
 /* one loop of 21.2 s: drawing, frame, pipes, tanks, filters, pumps and cables. Every step ends with a pause of 2 s; the loop closes with a fade to the drawing */
@@ -81,7 +81,7 @@ body:has(.hero) header:not(.on,.open) .logo{opacity:0;visibility:hidden}
 @keyframes k-frame{0%{-webkit-mask-position:0 0;mask-position:0 0;opacity:1}9.43%{-webkit-mask-position:0 0;mask-position:0 0;animation-timing-function:cubic-bezier(.45,.05,.35,1)}16.51%{-webkit-mask-position:0 100%;mask-position:0 100%}89.62%{opacity:1;-webkit-mask-position:0 100%;mask-position:0 100%}89.72%,100%{opacity:0;-webkit-mask-position:0 100%;mask-position:0 100%}}
 @keyframes k-pipes{0%{-webkit-mask-position:100% 0;mask-position:100% 0;opacity:1}25.94%{-webkit-mask-position:100% 0;mask-position:100% 0;animation-timing-function:cubic-bezier(.45,.05,.35,1)}35.38%{-webkit-mask-position:0 0;mask-position:0 0}89.62%{opacity:1;-webkit-mask-position:0 0;mask-position:0 0}89.72%,100%{opacity:0;-webkit-mask-position:0 0;mask-position:0 0}}
 @keyframes k-tanks{0%{-webkit-mask-position:0 0;mask-position:0 0;opacity:1}44.81%{-webkit-mask-position:0 0;mask-position:0 0;animation-timing-function:cubic-bezier(.45,.05,.35,1)}51.89%{-webkit-mask-position:0 100%;mask-position:0 100%}89.62%{opacity:1;-webkit-mask-position:0 100%;mask-position:0 100%}89.72%,100%{opacity:0;-webkit-mask-position:0 100%;mask-position:0 100%}}
-@keyframes k-filters{0%{--r:-20%;opacity:1}61.32%{--r:-20%;animation-timing-function:cubic-bezier(.45,.05,.35,1)}68.40%{--r:110%}89.62%{opacity:1;--r:110%}89.72%,100%{opacity:0;--r:110%}}
+@keyframes k-filters{0%{--hole:-20%;opacity:1}61.32%{--hole:-20%;animation-timing-function:cubic-bezier(.45,.05,.35,1)}68.40%{--hole:110%}89.62%{opacity:1;--hole:110%}89.72%,100%{opacity:0;--hole:110%}}
 @keyframes k-plant{0%{-webkit-mask-position:0 0;mask-position:0 0;opacity:1}77.83%{-webkit-mask-position:0 0;mask-position:0 0;animation-timing-function:cubic-bezier(.45,.05,.35,1)}84.91%{-webkit-mask-position:0 100%;mask-position:0 100%}94.34%{opacity:1;-webkit-mask-position:0 100%;mask-position:0 100%}100%{opacity:0;-webkit-mask-position:0 100%;mask-position:0 100%}}
 
 /* bands */
