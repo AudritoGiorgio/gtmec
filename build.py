@@ -1,5 +1,8 @@
 # writes index.html from one list of texts, so Italian and English stay in step
-import json,os,re
+import hashlib,json,os,re
+# the address of the style and script changes with their content, so a browser never mixes an old copy with a new page
+STAMP=True
+stamp=lambda f:f+'?v='+hashlib.sha256(open(f,'rb').read()).hexdigest()[:8] if STAMP else f
 # company data: leave '' until it is known. What is empty does not appear on the site.
 COMPANY=dict(tel='',mail='',address='',vat='',privacy='')  # privacy: address of the privacy page
 # projects: (image, name, sector and year in Italian, in English). While the list is empty, the Projects pages and links are hidden.
@@ -71,7 +74,7 @@ h=f'''<!DOCTYPE html>
 <meta name="description" content="Lavorazione dell’acciaio inox, saldature TIG e componenti su disegno per l’industria. Azienda certificata ISO 9001.">
 <meta name="theme-color" content="#0a1420">
 <link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="{stamp('style.css')}">
 <noscript><style>.pic .l-plant{{-webkit-mask:none;mask:none}}</style></noscript>
 </head>
 <body id="top">
@@ -124,7 +127,7 @@ h=f'''<!DOCTYPE html>
 <p><span>GTmec</span>{f"<span>{t('vat','Partita IVA:','VAT number:')} {COMPANY['vat']}</span>" if COMPANY['vat'] else ''}{t('priv','Informativa privacy','Privacy policy','a',f' href="{COMPANY["privacy"]}"') if COMPANY['privacy'] else ''}{t('ill','Immagini 3D illustrative','Illustrative 3D images','span')}</p>
 </footer>
 <script id="en" type="application/json">EN_JSON</script>
-<script src="script.js"></script>
+<script src="{stamp('script.js')}"></script>
 </body>
 </html>
 '''
