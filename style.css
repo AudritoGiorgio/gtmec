@@ -94,8 +94,17 @@ body:has(.hero) header:not(.on,.open) .logo{opacity:0;visibility:hidden}
 dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
 dd{margin:0}
 
-.who{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(40px,6vw,96px);align-items:end}
-.who p{font-size:var(--t4);color:var(--soft);max-width:28em}
+.who h2{margin-top:16px;max-width:23em;font-size:var(--t3);letter-spacing:-.025em;line-height:1.18}
+.tag,.facts dt{font-size:var(--t6);font-weight:600;color:var(--soft)}
+/* company facts: the line above them is drawn like a dimension on a technical drawing */
+.facts{grid-template-rows:auto auto auto;gap:0;margin-top:clamp(56px,5.8vw,96px)}
+.facts div{position:relative;display:grid;grid-row:span 3;grid-template-rows:subgrid;padding-inline:18px clamp(12px,2vw,32px)}
+.facts dt{position:relative;margin-inline:-18px calc(clamp(12px,2vw,32px)*-1);padding:0 0 18px 18px;border-bottom:1px solid var(--soft)}
+.facts div::before,.facts div:last-child::after{content:"";position:absolute;left:0;top:-8px;width:1px;height:70px;background:var(--soft)}
+.facts dt::before,.facts div:last-child dt::after{content:"";position:absolute;left:-8px;bottom:-9px;width:17px;height:17px;background:linear-gradient(to top right,transparent 46%,var(--deep) 46% 54%,transparent 54%)}
+.facts div:last-child::after{left:auto;right:0}.facts div:last-child dt::after{left:auto;right:-8px}
+.facts .val{margin:clamp(40px,3.9vw,64px) 0 18px;font-size:clamp(26px,2.65vw,44px);font-weight:600;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
+.facts dd{color:var(--soft);line-height:1.5;text-wrap:pretty}.facts .val{color:var(--deep);line-height:1.06}
 
 /* sectors: the weld around a pipe is the leading line, names sit along the curve */
 .sectors{--h:clamp(600px,100svh,1100px);--r:min(var(--h)*.54,37vw);--cx:min(103vw,100% + 60px);--cy:calc(50% + 34px);height:var(--h);padding:0;overflow:hidden;background:var(--light);isolation:isolate}
@@ -222,7 +231,13 @@ header.open{background:var(--deep)}header.open nav{display:flex}
 .pic{position:relative;inset:auto;z-index:0;height:clamp(300px,58vw,460px);margin-inline:calc(var(--gap)*-1)}
 .hero>.btn{margin:0}
 dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.who,.sector{grid-template-columns:minmax(0,1fr)}
+.sector{grid-template-columns:minmax(0,1fr)}
+.facts{display:block;margin:48px 0 0 8px;border-left:1px solid var(--soft)}
+.facts div{display:block;padding:18px 0 40px 22px}.facts div:last-child{padding-bottom:24px}
+.facts dt{position:static;margin:0;padding:0;border:0}
+.facts div::before,.facts div:last-child::after{left:-9px;top:0;width:28px;height:1px}.facts div:last-child::after{right:auto;top:auto;bottom:0}
+.facts dt::before,.facts div:last-child dt::after{left:-9px;bottom:auto;top:-8px}.facts div:last-child dt::after{right:auto;top:auto;bottom:-8px}
+.facts .val{margin:10px 0 8px;font-size:30px}
 .sectors{--r:min(58vw,300px);--cx:calc(100% + 8vw + 8px);--cy:calc(100% - var(--r)*.93 - 40px);height:auto;padding:var(--band) var(--gap) calc(var(--r)*1.86 + 72px)}
 .talk{position:static;transform:none;width:auto}
 .says{margin-top:16px}

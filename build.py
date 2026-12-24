@@ -10,6 +10,11 @@ PROJECTS=[]
 # True lets search engines list the site
 PUBLIC=False
 T={}
+# company facts under the opening: label, fact, one line of explanation
+FACTS=[('years',('Esperienza','Experience'),('Dal 2007','Since 2007'),('Attività continuativa nella costruzione metalmeccanica e impiantistica, con sistema di qualità certificato ISO 9001','Continuous work in metal and plant construction, with an ISO 9001 certified quality system')),
+('work',('Lavorazioni','Processes'),('Saldatura e meccanica','Welding and machining'),('Saldature di precisione e lavorazioni meccaniche fedeli al disegno','Precision welding and machining, true to the drawing')),
+('metals',('Materiali','Materials'),('Inox, alluminio e leghe','Stainless, aluminium and alloys'),('Lavorazione di acciaio inox, alluminio, ferro, ghisa e altri materiali','We work stainless steel, aluminium, carbon steel, cast iron and other materials')),
+('fields',('Settori','Sectors'),('Applicazioni critiche','Critical applications'),('Realizzazioni per settori industriali ad alte esigenze igieniche e strutturali','Built for industries with high hygienic and structural demands'))]
 # text for people who cannot see an image, in both languages
 def alt(k,it,en,attr='alt'):
     T[k]=en;return f'{attr}="{it}" data-a="{k}"'
@@ -35,6 +40,7 @@ sec=[
  [('rack',47,40,62),('filter',84,58,42),('gaugepipe',24,80,40)])]
 def parts(ps):
     return ''.join(f'<span class="part" style="--x:{x}%;--y:{y}%;--w:{w}%"><img src="img/p-{f}.webp" width="900" height="900" alt="" loading="lazy"></span>' for f,x,y,w in ps)
+facts='\n'.join(f'<div><dt>0{n} / {t("f-"+k,*l)}</dt>{t("f-"+k+"-d",*d,"dd",' class="val"')}{t("f-"+k+"-p",*p,"dd")}</div>' for n,(k,l,d,p) in enumerate(FACTS,1))
 ANG=(-43,-14,14,43)
 on=lambda n:' on' if n==0 else ''
 NAMES=''.join(f'<li class="on-arc{on(n)}" style="--a:{ANG[n]}deg" data-a="{ANG[n]}"><i></i><a href="settori.html#{x[0]}" aria-describedby="say-{x[0]}">{t(x[0],x[1],x[2])}</a></li>' for n,x in enumerate(sec))
@@ -93,8 +99,11 @@ h=f'''<!DOCTYPE html>
 </section>
 
 <section class="band light who" id="azienda">
-{t('who','Ogni saldatura porta la nostra firma','Every weld carries our signature','h2')}
-{t('whop','Dal 2007 lavoriamo inox, alluminio, ghisa e ferro. Il nostro sistema di qualità è certificato ISO 9001.','Since 2007 we have worked stainless steel, aluminium, cast iron and carbon steel. Our quality system is ISO 9001 certified.','p')}
+{t('who','Profilo operativo','Company profile','p',' class="tag"')}
+{t('whop','Costruzione di componenti, strutture e tubazioni su disegno tecnico per l’industria di processo','Components, frames and pipework built from technical drawings for the process industry','h2')}
+<dl class="facts">
+{facts}
+</dl>
 </section>
 
 <section class="band sectors" id="settori" style="--at:-43">
