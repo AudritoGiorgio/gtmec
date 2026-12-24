@@ -112,16 +112,16 @@ if (facts && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
 const stage = $('.stage');
 if (stage && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const bead = $('.bead', stage), spark = $('.spark', stage), jobs = $$('.job', stage);
-  let points = [], size = 0, total = 0, width = 0, want = 0, done = 0, before = 0, busy = false;
+  let points = [], size = 0, width = 0, want = 0, done = 0, before = 0, busy = false;
   // the visible path as a list of points, in pixels of the page
   function measure() {
     if (stage.clientWidth === width) return;
     const part = size ? done / size : 0;
     width = stage.clientWidth;
     const line = $$('svg', stage).find(e => getComputedStyle(e).display !== 'none'), path = $("path", line), k = width / line.viewBox.baseVal.width;
-    total = path.getTotalLength(); size = stage.clientHeight;
+    const total = path.getTotalLength();
     points = Array.from({ length: 601 }, (_, i) => { const p = path.getPointAtLength(total * i / 600); return [p.x * k, p.y * k]; });
-    total *= k; done = part * size;
+    size = points[600][1]; done = part * size;
   }
   // the place on the path at a height of the page, and the direction there
   function place(y) {

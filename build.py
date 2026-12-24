@@ -35,8 +35,8 @@ sec=[
 ('energetico','Energetico','Energy','Tre condotte in acciaio con valvole flangiate e giunti saldati','Three steel pipelines with flanged valves and welded joints','Scopri il settore energetico','Explore the energy sector'),
 ('acque','Trattamento acque','Water treatment','Telaio di osmosi inversa con contenitori per membrane e collettori saldati','Reverse osmosis frame with membrane housings and welded manifolds','Scopri il trattamento acque','Explore water treatment')]
 # the weld that runs down the Sectors page: name, width, height, path. The picture seam-<name>.webp follows the same path
-SEAM=[('wide',1440,4180,'M800.0 -10.0C800.0 9.9 800.0 19.9 800.0 33.1C800.0 392.8 622.2 430.3 548.0 790.0C522.0 916.0 522.0 1042.0 548.0 1168.0C605.1 1444.7 834.9 1413.3 892.0 1690.0C918.0 1816.0 918.0 1942.0 892.0 2068.0C834.9 2344.7 605.1 2313.3 548.0 2590.0C522.0 2716.0 522.0 2842.0 548.0 2968.0C605.1 3244.7 834.9 3213.3 892.0 3490.0C918.0 3616.0 918.0 3742.0 892.0 3868.0C865.4 3996.8 832.0 4061.2 832.0 4190.0'),
-('phone',390,3190,'M355.0 -10.0C355.0 51.9 355.0 103.8 355.0 173.0C355.0 348.8 44.6 374.2 35.0 550.0C27.2 693.3 27.2 836.7 35.0 980.0C42.4 1115.2 347.6 1104.8 355.0 1240.0C362.8 1383.3 362.8 1526.7 355.0 1670.0C347.6 1805.2 42.4 1794.8 35.0 1930.0C27.2 2073.3 27.2 2216.7 35.0 2360.0C42.4 2495.2 347.6 2484.8 355.0 2620.0C362.8 2763.3 362.8 2906.7 355.0 3050.0C351.7 3110.0 349.0 3140.0 349.0 3200.0')]
+SEAM=[('wide',1440,4180,'M800.0 -10.0C800.0 9.9 800.0 19.9 800.0 33.1C800.0 392.8 622.2 430.3 548.0 790.0C522.0 916.0 522.0 1042.0 548.0 1168.0C605.1 1444.7 834.9 1413.3 892.0 1690.0C918.0 1816.0 918.0 1942.0 892.0 2068.0C834.9 2344.7 605.1 2313.3 548.0 2590.0C522.0 2716.0 522.0 2842.0 548.0 2968.0C605.1 3244.7 834.9 3213.3 892.0 3490.0C918.0 3616.0 918.0 3742.0 892.0 3868.0C874.1 3954.8 856.0 3998.2 856.0 4085.0'),
+('phone',390,3190,'M355.0 -10.0C355.0 51.9 355.0 103.8 355.0 173.0C355.0 348.8 44.6 374.2 35.0 550.0C27.2 693.3 27.2 836.7 35.0 980.0C42.4 1115.2 347.6 1104.8 355.0 1240.0C362.8 1383.3 362.8 1526.7 355.0 1670.0C347.6 1805.2 42.4 1794.8 35.0 1930.0C27.2 2073.3 27.2 2216.7 35.0 2360.0C42.4 2495.2 347.6 2484.8 355.0 2620.0C362.8 2763.3 362.8 2906.7 355.0 3050.0C353.0 3086.0 350.0 3104.0 350.0 3140.0')]
 # what each sector asks of a weld. Keep only what the workshop really does and checks
 NEED={'alimentare':('Saldature sanitarie a piena penetrazione, assenza di zone morte e pulibilità CIP','Full-penetration sanitary welds, zero dead legs and CIP cleanability'),
 'farmaceutico':('Saldature con flussaggio inerte, <span class="nb">micro-rugosità</span> controllata (Ra) e passivazione','Inert-gas purged welds, controlled <span class="nb">micro-roughness</span> (Ra) and passivation'),
@@ -167,7 +167,6 @@ body+='''<picture class="bead"><source media="(max-width:760px)" srcset="img/sea
 </div>
 </section>
 '''
-body+=END
 i=h.index('<main>')+6;j=h.index('</main>')
 p=h[:i]+body+h[j:]
 p=p.replace('<title>GTmec: dal disegno all’impianto</title>','<title>GTmec: i settori</title>').replace('href="#azienda">Vai','href="#alimentare">Vai')
