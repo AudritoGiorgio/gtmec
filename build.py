@@ -110,7 +110,7 @@ h=f'''<!DOCTYPE html>
 </dl>
 </section>
 
-<section class="run" id="settori">
+<section class="run mid" id="settori">
 <div class="band sectors" style="--at:-43">
 <div class="pipe" aria-hidden="true"><img src="img/pipe.webp" width="1800" height="1800" alt="" loading="lazy"></div>
 <div class="talk">
@@ -122,9 +122,11 @@ h=f'''<!DOCTYPE html>
 </div>
 </section>
 
-<section class="band light services" id="servizi">
+<section class="run light" id="servizi">
+<div class="band light services">
 {t('do','Servizi','Services','h2')}
-<ul>{''.join(f'<li class="svc{" on" if n==1 else ""}"><a href="servizi.html#{x[0]}"><span class="cut"><img loading="lazy" src="img/{x[1]}" {alt('a-'+x[0],*PIC[x[0]])}></span><span class="cap"><strong>{t("v-"+x[0],x[2],x[3])}</strong>{t("v-"+x[0]+"-p",x[4],x[5])}</span></a></li>' for n,x in enumerate(do))}</ul>
+<ul>{''.join(f'<li class="svc{" on" if n==0 else ""}"><a href="servizi.html#{x[0]}"><span class="cut"><img loading="lazy" src="img/{x[1]}" {alt('a-'+x[0],*PIC[x[0]])}></span><span class="cap"><strong>{t("v-"+x[0],x[2],x[3])}</strong>{t("v-"+x[0]+"-p",x[4],x[5])}</span></a></li>' for n,x in enumerate(do))}</ul>
+</div>
 </section>
 
 {HOMEPROJ}<section class="band dark visit" id="contatti">

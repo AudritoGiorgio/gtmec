@@ -106,7 +106,7 @@ dd{margin:0}
 .facts dd{color:var(--soft);line-height:1.5;text-wrap:pretty}.facts .val{color:var(--deep);line-height:1.06}
 
 /* sectors: the weld around a pipe is the leading line, names sit along the curve */
-.run{--h:clamp(600px,100svh,1100px);background:var(--light)}
+.run{--h:clamp(600px,100svh,1100px);--pin:var(--h)}
 .sectors{--r:min(var(--h)*.54,37vw);--cx:min(103vw,100% + 60px);--cy:calc(50% + 34px);height:var(--h);padding:0;overflow:hidden;background:var(--light);isolation:isolate}
 .talk{position:absolute;left:var(--gap);top:var(--cy);transform:translateY(-50%);width:min(40vw,560px)}
 .says{display:grid;margin-top:24px}
@@ -125,12 +125,6 @@ dd{margin:0}
 .on-arc.on span{background-size:100% 4px}
 .mark{position:absolute;left:var(--cx);top:var(--cy);width:0;height:0;transform:rotate(calc(var(--at)*-1deg));transition:transform var(--slow);pointer-events:none}
 .mark::after{content:"";right:var(--r);top:0;width:24px;height:24px;margin:-12px;background:var(--arc)}
-
-/* wide screens: the section holds still while the scroll goes through the four sectors */
-@media(min-width:821px) and (min-height:600px){
-.run{height:calc(var(--h) + 160svh)}
-.sectors{position:sticky;top:max(0px,(100svh - var(--h))/2)}
-}
 
 /* parts on the Settori page */
 .part{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1;transform:translate(-50%,-50%)}
@@ -194,6 +188,18 @@ dd{margin:0}
 .cap strong span{background:linear-gradient(var(--arc),var(--arc)) 0 100%/0 4px no-repeat;padding-bottom:4px;transition:background-size var(--calm)}
 .on .cap strong span{background-size:100% 4px}
 .shot{width:100%;aspect-ratio:1.25;object-fit:cover}
+
+/* wide screens: the two sections hold still while the scroll goes through their sectors and services */
+@media(min-width:821px) and (min-height:600px){
+.run{height:calc(var(--pin) + var(--way))}
+#settori{--way:160svh}
+#servizi{--way:120svh}
+.run>*{position:sticky;top:max(0px,(100svh - var(--pin))/2)}
+.run>.services{height:var(--pin);display:flex;flex-direction:column;justify-content:center;padding:58px 0 0;--h:clamp(230px,min(50svh,100svh - 330px),560px)}
+.services .cap{min-height:6em}
+}
+
+@media(min-width:821px) and (max-width:1200px){.services .cap{min-height:8.2em}}
 
 /* contact: a business card over the plant, and four ways to go on */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -275,7 +281,7 @@ dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .cut{height:62vw;transform:none;clip-path:polygon(0 11vw,100% 0,100% calc(100% - 11vw),0 100%)}
 .svc:first-child .cut{margin-left:0}
 .svc:last-child .cut{margin-right:0}
-.cut img{left:0;width:100%;transform:none;filter:none}
+.cut img{left:0;width:100%;transform:none}
 .cap,.svc:first-child .cap{margin:16px var(--gap) 0;padding:0}
 .shot{order:2}
 footer{grid-template-columns:1fr}footer nav{justify-content:flex-start}

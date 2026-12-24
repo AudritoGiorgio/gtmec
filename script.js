@@ -35,43 +35,50 @@ menu.addEventListener('click', () => open(!head.classList.contains('open')));
 $$('header nav a').forEach(a => a.addEventListener('click', () => open(false)));
 addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
 
-// sectors: the point runs along the weld to the sector in use. It follows the scroll; the mouse and the keyboard can choose too
-const run = $('.run'), ring = $('.sectors'), arc = $$('.on-arc'), says = $$('.say');
-function pick(n) {
-  if (arc[n].classList.contains('on')) return;
-  [arc, says].forEach(l => l.forEach((e, i) => e.classList.toggle('on', i === n)));
-  ring.style.setProperty('--at', arc[n].dataset.a);
+// sectors and services: the scroll goes through them one by one; the mouse and the keyboard can choose too
+const follows = [];
+let mx, my;
+function group(items, choose, line) {
+  if (!items.length) return;
+  const run = items[0].closest('.run'), pin = run.firstElementChild, last = items.length - 1;
+  let now = 0;
+  const box = e => e.getBoundingClientRect();
+  const at = p => Math.max(0, Math.min(last, Math.floor(p * items.length)));
+  // held still: an equal share of the way each. In a row: how far the section has passed. One under the other: the nearest to the reading line
+  function step() {
+    const way = run.offsetHeight - pin.offsetHeight;
+    if (way > 4) return at((box(pin).top - box(run).top) / way);
+    const tops = items.map(e => box(e).top);
+    if (tops[0] === tops[last]) return at((innerHeight - box(run).top) / (innerHeight + run.offsetHeight));
+    const far = items.map(e => Math.abs(box(e).top + box(e).height / 2 - innerHeight * line));
+    return far.indexOf(Math.min(...far));
+  }
+  follows.push(() => { const n = step(); if (n !== now) choose(now = n); });
+  items.forEach((li, n) => {
+    // only a mouse that really moves: parts that slide under a still pointer do not count
+    li.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch' || (e.screenX === mx && e.screenY === my)) return;
+      mx = e.screenX; my = e.screenY; choose(n);
+    });
+    li.addEventListener('focusin', () => choose(n));
+  });
 }
-arc.forEach((li, n) => {
-  li.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') pick(n); });
-  li.addEventListener('focusin', () => pick(n));
-});
+const mark = (list, n) => list.forEach((e, i) => e.classList.toggle('on', i === n));
 
-// services: the cut opens the photo in use
+// the point runs along the weld to the sector in use
+const arc = $$('.on-arc'), says = $$('.say');
+group(arc, n => { mark(arc, n); mark(says, n); $('.sectors').style.setProperty('--at', arc[n].dataset.a); }, .62);
+
+// the cut opens the photo of the service in use
 const svc = $$('.svc');
-svc.forEach(li => {
-  const on = () => svc.forEach(s => s.classList.toggle('on', s === li));
-  li.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') on(); });
-  li.addEventListener('focusin', on);
-});
+group(svc, n => mark(svc, n), .5);
 
-// the sector for this scroll position: a quarter of the way each while the section holds still, otherwise the name nearest the reading line
-function step() {
-  const way = run.offsetHeight - ring.offsetHeight;
-  if (way > 4) return Math.max(0, Math.min(3, Math.floor((ring.getBoundingClientRect().top - run.getBoundingClientRect().top) / way * 4)));
-  const q = arc.map(a => Math.abs(a.getBoundingClientRect().top - innerHeight * .62));
-  return q.indexOf(Math.min(...q));
-}
-
-// on scroll: solid header, and the sector in view
-let queued = false, now = 0;
+// on scroll: solid header, and the sector or service in view
+let queued = false;
 function draw() {
   queued = false;
   head.classList.toggle('on', scrollY > 40);
-  if (ring) {
-    const n = step();
-    if (n !== now) pick(now = n);
-  }
+  follows.forEach(f => f());
 }
 const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
 addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
