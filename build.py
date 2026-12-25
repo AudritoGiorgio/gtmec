@@ -106,7 +106,7 @@ h=f'''<!DOCTYPE html>
 <div class="band sectors" style="--at:-43">
 <div class="pipe" aria-hidden="true"><img src="img/pipe.webp" width="1800" height="1800" alt="" loading="lazy"></div>
 <div class="talk">
-{t('sec','Dove la saldatura conta','Where welding matters','h2')}
+{t('sec','I settori in&nbsp;cui lavoriamo','The sectors we work in','h2')}
 <div class="says">{SAY}</div>
 </div>
 <ul>{NAMES}</ul>
