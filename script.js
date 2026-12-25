@@ -216,6 +216,24 @@ if (turn && !calm) glide(() => { const r = turn.getBoundingClientRect(); return 
 const clean = $('.finish .tube');
 if (clean && !calm) glide(() => { const r = clean.getBoundingClientRect(); return keep((innerHeight * .88 - r.top - r.height / 2) / (innerHeight * .4)); }, p => clean.style.setProperty('--done', p.toFixed(4)));
 
+// Contatti page: the weld runs once, by itself, from the top of the page to the workshop
+const where = $('.where');
+if (where && !calm) {
+  const arts = $$('.way', where).map(e => { const path = $('.run', e); return { path, size: path.getTotalLength(), tip: $('.tip', e) }; }), time = 4200;
+  let start = 0;
+  const show = p => {
+    arts.forEach(a => { a.path.style.strokeDashoffset = 1 - p; const q = a.path.getPointAtLength(a.size * p); a.tip.setAttribute('transform', `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`); });
+  };
+  const go = now => {
+    start ||= now;
+    const x = Math.min(1, (now - start) / time);
+    show(x < .5 ? 2 * x * x : 1 - 2 * (1 - x) * (1 - x));
+    if (x < 1) requestAnimationFrame(go); else where.classList.remove('runs');
+  };
+  where.classList.add('runs'); show(0);
+  addEventListener('load', () => requestAnimationFrame(go));
+}
+
 // on scroll: solid header, and the sector or service in view
 let queued = false;
 function draw() {

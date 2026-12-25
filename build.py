@@ -4,7 +4,8 @@ import hashlib,json,os,re
 STAMP=True
 stamp=lambda f:f+'?v='+hashlib.sha256(open(f,'rb').read()).hexdigest()[:8] if STAMP else f
 # company data: leave '' until it is known. What is empty does not appear on the site.
-COMPANY=dict(tel='',mail='',address='',vat='',privacy='')  # privacy: address of the privacy page
+COMPANY=dict(tel='',mail='',address='Via Visconti Venosta, 95<br>12042 Bandito (CN)',hours=('',''),vat='',privacy='')  # hours: Italian and English; privacy: address of the privacy page
+WAY='https://www.google.com/maps/dir/?api=1&amp;destination=Via+Visconti+Venosta+95%2C+12042+Bandito+CN%2C+Italia'
 # projects: (image, name, sector and year in Italian, in English). While the list is empty, the Projects pages and links are hidden.
 PROJECTS=[]
 # True lets search engines list the site
@@ -52,11 +53,12 @@ do=[('lavorazione','mech.webp','Lavorazione e finitura','Machining and finishing
 ('saldatura','weld.webp','Saldatura TIG','TIG welding','Su acciaio inox, alluminio e ghisa','On stainless steel, aluminium and cast iron',('Materiali','Materials'),('Acciaio inox, alluminio, ghisa','Stainless steel, aluminium, cast iron')),
 ('costruzione','tank3.webp','Costruzione','Construction','Dal disegno alla messa in opera','From drawing to installation',('Costruiamo','We build'),('Componenti, strutture e tubazioni','Components, frames and pipework'))]
 PIC={'lavorazione':('Flange lavorate in acciaio inox','Machined stainless steel flanges'),'saldatura':('Primo piano di un cordone di saldatura TIG su acciaio inox','Close-up of a TIG weld bead on stainless steel'),'costruzione':('Serbatoio, pompe e tubazioni in acciaio inox','Stainless steel tank, pumps and pipework')}
-INFO=''.join(f"<div>{t('c'+k,x,y,'dt')}<dd>{v}</dd></div>" for k,x,y,v in(
- ('tel','Telefono','Phone',COMPANY['tel'] and f'<a href="tel:{re.sub(r"[^+0-9]","",COMPANY["tel"])}">{COMPANY["tel"]}</a>'),
- ('mail','Email','Email',COMPANY['mail'] and f'<a href="mailto:{COMPANY["mail"]}">{COMPANY["mail"]}</a>'),
- ('adr','Sede','Address',COMPANY['address'])) if v)
-INFO=f'<dl>{INFO}</dl>' if INFO else t('soon','Recapiti in aggiornamento','Contact details coming soon','p',' class="soon"')
+rows=[('adr','Sede','Address',COMPANY['address'])]
+if COMPANY['tel']: rows.append(('tel','Telefono','Phone',f'<a href="tel:{re.sub(r"[^+0-9]","",COMPANY["tel"])}">{COMPANY["tel"]}</a>'))
+if COMPANY['mail']: rows.append(('mail','Email','Email',f'<a href="mailto:{COMPANY["mail"]}">{COMPANY["mail"]}</a>'))
+if not COMPANY['tel'] and not COMPANY['mail']: rows.append(('tm','Telefono ed email','Phone and email',t('wait','In aggiornamento','Coming soon')))
+if COMPANY['hours'][0]: rows.append(('hrs','Orari','Opening hours',t('hours',*COMPANY['hours'])))
+INFO='<dl>'+''.join(f"<div>{t('c'+k,x,y,'dt')}<dd>{v}</dd></div>" for k,x,y,v in rows)+'</dl>'
 ROBOTS='' if PUBLIC else '\n<meta name="robots" content="noindex">'
 QUOTE=('Richiedete un preventivo','Request a quote')
 HOMEPROJ=f'''<section class="band mid work" id="progetti">
@@ -126,7 +128,7 @@ h=f'''<!DOCTYPE html>
 {t('con','Contatti','Contact','h2',' class="sr"')}
 <div class="card"><div class="logo" role="img" aria-label="GTmec"><b>GT<small>MEC.</small></b></div>
 {INFO}
-{t('allc','Tutti i contatti','All contact details','a',' class="link" href="contatti.html"') if '<dl>' in INFO else t('allc','Come chiedere un preventivo','How to request a quote','a',' class="link" href="contatti.html"')}</div>
+{t('allc','Contatti e mappa','Contact and map','a',' class="link" href="contatti.html"')}</div>
 <nav aria-label="Scoprite il sito / Explore the site">{''.join(f'<a href="{URL(k)}">{t("x-"+k,x,y)}<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h25M19 7l9 9-9 9"/></svg></a>' for k,x,y in nav if k!='contatti')}</nav>
 </section>
 </main>
@@ -272,16 +274,32 @@ if PROJECTS:
     write('galleria.html',p,'GTmec: projects')
 elif os.path.exists('galleria.html'): os.remove('galleria.html')
 
-body=f'''<section class="intro">
+# the plan of the streets around the workshop and the weld that leads there; the drawings and plan.json come from plan_img.py
+def plan(n,a):
+    x0,y0,x1,y1=a['box'];x,y=a['end']
+    return f'''<svg class="plan on-{n}" viewBox="0 0 {a['w']} {a['h']}" aria-hidden="true">
+<image href="{stamp(f'img/plan-{n}.svg')}" x="{x0}" y="{y0}" width="{x1-x0}" height="{y1-y0}"/>
+{''.join(f'<text transform="translate({u} {v}) rotate({r})" text-anchor="{k}" font-size="{a["f"]}">{nm}</text>' for u,v,r,nm,k in a['names'])}
+</svg>
+<svg class="plan way on-{n}" viewBox="0 0 {a['w']} {a['ih']}" aria-hidden="true">
+<defs><mask id="m-{n}" maskUnits="userSpaceOnUse" x="0" y="-40" width="{a['w']}" height="{a['ih']+40}"><path class="run" pathLength="1" d="{a['d']}" stroke-width="{a['bead']+8}"/></mask><radialGradient id="g-{n}"><stop offset="0" stop-color="#fff"/><stop offset=".12" stop-color="#cfe6ff"/><stop offset=".4" stop-color="#78b9ff" stop-opacity=".45"/><stop offset="1" stop-color="#78b9ff" stop-opacity="0"/></radialGradient></defs>
+<g mask="url(#m-{n})"><path class="edge" d="{a['d']}" stroke-width="{a['bead']+7}"/><image href="{stamp(f'img/way-{n}.webp')}" width="{a['w']}" height="{a['ih']}"/></g>
+<path class="shop" d="{a['shop']}"/><text class="us" x="{a['name'][0]}" y="{a['name'][1]}" font-size="{a['f']*1.25:.0f}">GTmec</text>
+<circle class="tip" r="{a['bead']*3.5:.0f}" fill="url(#g-{n})" transform="translate({x} {y})"/>
+</svg>'''
+PLAN=json.load(open('plan.json'))
+body=f'''<section class="where" id="recapiti">
+<div class="spot">
+{chr(10).join(plan(*x) for x in PLAN.items())}
 {t('co','Contatti','Contact','h1')}
-{t('cop','Raccontateci che cosa vi serve','Tell us what you need','p')}
-</section>
-<section class="band light reach" id="recapiti">
+<div class="card"><div class="logo" role="img" aria-label="GTmec"><b>GT<small>MEC.</small></b></div>
 {INFO}
-<div>{t('pre','Per un preventivo','For a quote','h2')}{t('prep',*(('Indicate il materiale, la quantità e i tempi. Se avete un disegno, allegatelo all’email.','Tell us the material, the quantity and when you need it. If you have a drawing, attach it to the email.') if COMPANY['mail'] else ('Indicate il materiale, la quantità e i tempi','Tell us the material, the quantity and when you need it')),'p')}</div>
+<a class="btn" href="{WAY}" target="_blank" rel="noopener">{t('way','Apri il percorso','Get directions','span')}<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h25M19 7l9 9-9 9"/></svg></a></div>
+<p class="data">{t('data','Dati mappa','Map data')} © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://overturemaps.org">Overture Maps</a></p>
+</div>
 </section>
 '''
 p=h[:h.index('<main>')+6]+body+h[h.index('</main>'):]
 p=p.replace('<title>GTmec: dal disegno all’impianto</title>','<title>GTmec: i contatti</title>').replace('href="#azienda">Vai','href="#recapiti">Vai')
-p=re.sub(r'(name="claude:search" content=")[^"]*',r'\1Contact page of the GTmec website, in Italian and English: how to reach the company and what to send for a quote.',p)
+p=re.sub(r'(name="claude:search" content=")[^"]*',r'\1Contact page of the GTmec website, in Italian and English: how to reach the company with a plan of the streets around the workshop in Via Visconti Venosta 95, Bandito (CN), and a link to directions.',p)
 write('contatti.html',p,'GTmec: contact')

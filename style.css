@@ -203,8 +203,8 @@ dd{margin:0}
 .card{width:min(100%,820px);padding:clamp(28px,3.6vw,56px);background:var(--white);color:var(--deep);box-shadow:0 26px 60px rgba(10,20,32,.5)}
 .card .logo{color:var(--deep);--mid:#b4babf}
 .card .logo b{font-size:clamp(46px,4.6vw,66px)}
-.card dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:clamp(44px,8vh,92px) 0 24px}
-.card dt,.reach dt{font-size:var(--t6);color:var(--soft)}
+.card dl{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:28px;margin:clamp(44px,8vh,92px) 0 24px}
+.card dt{font-size:var(--t6);color:var(--soft)}
 .card dd{margin-top:4px;font:600 var(--t4)/1.3 "Hanken Grotesk",Avenir,sans-serif;overflow-wrap:anywhere}
 .card .link,.visit nav a{text-decoration-line:underline;text-decoration-color:var(--arc);text-decoration-thickness:3px}
 .visit nav{display:flex;flex-wrap:wrap;justify-content:space-between;width:100%;gap:0 24px}
@@ -213,14 +213,8 @@ dd{margin:0}
 .visit nav a:hover svg{transform:translateX(10px)}
 .soon{font:600 var(--t3)/1.2 "Hanken Grotesk",Avenir,sans-serif;letter-spacing:-.025em}
 .card .soon{margin:clamp(44px,8vh,92px) 0 16px}
-.reach .soon{margin:0;max-width:none;color:var(--deep)}
-.card dd a,.reach dd a{text-decoration-line:underline;text-decoration-color:var(--arc);text-decoration-thickness:2px}
+.card dd a{text-decoration-line:underline;text-decoration-color:var(--arc);text-decoration-thickness:2px}
 .end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
-.reach{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,6vw,96px)}
-.reach dl{grid-template-columns:minmax(0,1fr);gap:28px}
-.reach dd{margin-top:4px;font:600 var(--t3)/1.2 "Hanken Grotesk",Avenir,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
-.reach h2{font-size:var(--t3);line-height:1.15;letter-spacing:-.02em}
-.reach p{margin-top:16px;max-width:28em;color:var(--soft)}
 
 footer{background:var(--deep);color:var(--light);padding:64px var(--gap) 40px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;font-size:var(--t6)}
 footer nav{flex-wrap:wrap;gap:4px 24px;align-content:start;justify-content:flex-end;color:var(--white)}
@@ -269,7 +263,6 @@ dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .visit{min-height:0;padding-block:96px 40px;gap:36px}
 .card dl{grid-template-columns:minmax(0,1fr);gap:16px;margin-block:36px 16px}
 .visit nav{justify-content:flex-start;gap:0 32px}
-.reach{grid-template-columns:minmax(0,1fr)}
 .services{padding-block:var(--band)}
 .services ul{display:grid;gap:36px}
 .cut{height:62vw;transform:none;clip-path:polygon(0 11vw,100% 0,100% calc(100% - 11vw),0 100%)}
@@ -516,3 +509,45 @@ body:has(.joint) header .logo b{font-size:36px}
 .plays .hold ol{bottom:16px}
 }
 @media(max-width:760px){.turn{--s:min(100vw - 24px,480px)}.turn .spots circle{r:56px}.turn .spots .end{r:11px}.turn .spots text{font-size:54px}.turn b{width:34px;height:34px;margin:-17px}}
+
+/* Contatti page: the streets around the workshop, and a weld that goes behind the card and ends at its wall. Everything is measured in --u, one unit of the drawing (1440 wide, 900 on a tablet, 390 on a phone), so the weld always meets the workshop */
+body:has(.where) header{background:var(--deep)}
+.where{--arc:var(--arc-light);container-type:inline-size;overflow:clip;background:#0e1b2a;color:var(--white)}
+.spot{--u:calc(min(100cqw,1920px)/1440);position:relative;isolation:isolate;width:calc(1440*var(--u));height:calc(800*var(--u));margin-inline:auto}
+.plan{position:absolute;left:0;top:0;z-index:-3;width:100%;height:auto;overflow:visible;pointer-events:none}
+.way{z-index:-1;will-change:transform}
+.on-mid,.on-phone{display:none}
+.spot::before{content:"";position:absolute;z-index:-2;inset:0 0 0 -400px;background:linear-gradient(90deg,rgba(10,20,32,.85) 400px,rgba(10,20,32,.3) 58%,rgba(10,20,32,0) 70%)}
+.plan text{font-family:"Hanken Grotesk",Avenir,sans-serif;font-weight:500;fill:var(--light);stroke:#0e1b2a;stroke-width:4;paint-order:stroke;stroke-linejoin:round}
+.plan .us{text-anchor:middle;font-weight:700;fill:var(--deep);stroke:none}
+.plan .shop{fill:var(--arc-dark);transition:fill-opacity var(--slow)}
+.run,.edge{fill:none;stroke:#fff;stroke-linecap:round}
+.edge{stroke:var(--deep)}
+.where h1{position:absolute;left:calc(80*var(--u));top:max(124*var(--u),112px)}
+.where .card{position:absolute;left:calc(80*var(--u));bottom:calc(60*var(--u));width:max(620*var(--u),540px);box-shadow:none}
+.where .card .logo b{font-size:clamp(40px,3.6vw,56px)}
+.where .card dl{grid-template-columns:auto auto;justify-content:space-between;gap:24px 32px;margin:clamp(28px,3vw,48px) 0}
+.where .btn{gap:14px}
+.where .btn svg{width:24px;fill:none;stroke:currentColor;stroke-width:3;transition:transform var(--calm)}
+.where .btn:hover svg{transform:translateX(6px)}
+.data{position:absolute;right:calc(80*var(--u));bottom:calc(20*var(--u));font-size:13px;color:var(--light)}
+/* while the weld runs: the workshop lights up when the arc reaches it */
+.runs .run{stroke-dasharray:1 1.1}
+.runs .shop{fill-opacity:.28}
+.runs .us{fill:var(--white)}
+@media(max-width:1180px){
+.spot{--u:calc(100cqw/900);width:auto;height:auto;padding:calc(560*var(--u)) var(--gap) 0}
+.on-wide{display:none}.on-mid{display:block}
+.spot::before{inset:0 0 auto;height:calc(300*var(--u));background:linear-gradient(rgba(10,20,32,.8),rgba(10,20,32,0))}
+.where h1{left:var(--gap)}
+.where .card{position:static;width:auto}
+.data{position:static;padding:14px 0 18px}
+}
+@media(max-width:600px){
+.spot{--u:calc(100cqw/390);padding-top:calc(536*var(--u))}
+.on-mid{display:none}.on-phone{display:block}
+.where h1{top:92px}
+.where .card{padding:24px 22px}
+.where .card .logo{display:none}
+.where .card dl{grid-template-columns:minmax(0,1fr);gap:16px;margin:0 0 22px}
+}
