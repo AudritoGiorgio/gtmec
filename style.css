@@ -546,7 +546,7 @@ body:has(.where) header{background:var(--deep)}
 @media(max-width:600px){
 .spot{--u:calc(100cqw/390);padding-top:calc(536*var(--u))}
 .on-mid{display:none}.on-phone{display:block}
-.where h1{top:92px}
+.where h1{top:112px}
 .where .card{padding:24px 22px}
 .where .card .logo{display:none}
 .where .card dl{grid-template-columns:minmax(0,1fr);gap:16px;margin:0 0 22px}
