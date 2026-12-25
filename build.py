@@ -149,7 +149,7 @@ write('index.html',h,'GTmec: from drawing to plant')
 body=f'''<section class="dark seam">
 <div class="stage">
 {''.join(f'<svg class="on-{n}" viewBox="0 0 {w} {hh}" aria-hidden="true"><path d="{d}"/></svg>' for n,w,hh,d in SEAM)}
-<div class="open">{t('st','Settori','Sectors','h1')}{t('stp','Costruiamo componenti, strutture e tubazioni per quattro industrie in cui la saldatura conta','We build components, frames and pipework for four industries where welding matters','p',' class="lead"')}</div>
+<div class="open">{t('st','Settori','Sectors','h1')}{t('stp','Realizziamo componenti, strutture e tubazioni per l’industria alimentare, farmaceutica, energetica e <span class="nb">del trattamento</span> acque','We build components, frames and pipework for the food, pharmaceutical, energy and water treatment industries','p',' class="lead"')}</div>
 '''
 for n,(k,a,b,c,d,l1,l2) in enumerate(sec):
     body+=f'''<section class="job" id="{k}" style="--n:{n}">

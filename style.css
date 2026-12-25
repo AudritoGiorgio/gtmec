@@ -334,7 +334,7 @@ body:has(.seam) header{background:var(--deep)}
 .open{left:calc(21.6*var(--u));top:calc(118*var(--u));width:calc(272*var(--u))}
 .open h1{font-size:calc(46*var(--u))}
 .stage .lead{font-size:max(17px,18.5*var(--u))}
-.open .lead{margin-top:calc(18*var(--u))}
+.open .lead{margin-top:calc(14*var(--u));font-size:max(16px,16.4*var(--u));line-height:1.42}
 .job,.job:nth-of-type(even){top:calc((520 + 690*var(--n))*var(--u));height:calc(690*var(--u))}
 .job img,.job:nth-of-type(even) img{left:0;right:auto;top:calc(195*var(--u));width:100%}
 .job div{left:calc(72*var(--u));top:calc(16*var(--u));width:calc(298*var(--u))}
