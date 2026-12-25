@@ -510,7 +510,7 @@ body:has(.joint) header .logo b{font-size:36px}
 }
 @media(max-width:760px){.turn{--s:min(100vw - 24px,480px)}.turn .spots circle{r:56px}.turn .spots .end{r:11px}.turn .spots text{font-size:54px}.turn b{width:34px;height:34px;margin:-17px}}
 
-/* Contatti page: the streets around the workshop, and a weld that goes behind the card and ends at its wall. Everything is measured in --u, one unit of the drawing (1440 wide, 900 on a tablet, 390 on a phone), so the weld always meets the workshop */
+/* Contatti page: the streets around the workshop, and a weld that follows the road in and ends at its wall. Everything is measured in --u, one unit of the drawing (1440 wide, 900 on a tablet, 390 on a phone), so the weld always meets the workshop */
 body:has(.where) header{background:var(--deep)}
 .where{--arc:var(--arc-light);container-type:inline-size;overflow:clip;background:#0e1b2a;color:var(--white)}
 .spot{--u:calc(min(100cqw,1920px)/1440);position:relative;isolation:isolate;width:calc(1440*var(--u));height:calc(800*var(--u));margin-inline:auto}
@@ -530,7 +530,7 @@ body:has(.where) header{background:var(--deep)}
 .where .btn{gap:14px}
 .where .btn svg{width:24px;fill:none;stroke:currentColor;stroke-width:3;transition:transform var(--calm)}
 .where .btn:hover svg{transform:translateX(6px)}
-.data{position:absolute;right:calc(80*var(--u));bottom:calc(20*var(--u));font-size:13px;color:var(--light)}
+.data{position:absolute;right:calc(210*var(--u));bottom:calc(20*var(--u));font-size:13px;color:var(--light)}
 /* while the weld runs: the workshop lights up when the arc reaches it */
 .runs .run{stroke-dasharray:1 1.1}
 .runs .shop{fill-opacity:.28}

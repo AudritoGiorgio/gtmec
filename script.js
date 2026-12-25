@@ -216,7 +216,7 @@ if (turn && !calm) glide(() => { const r = turn.getBoundingClientRect(); return 
 const clean = $('.finish .tube');
 if (clean && !calm) glide(() => { const r = clean.getBoundingClientRect(); return keep((innerHeight * .88 - r.top - r.height / 2) / (innerHeight * .4)); }, p => clean.style.setProperty('--done', p.toFixed(4)));
 
-// Contatti page: the weld runs once, by itself, from the top of the page to the workshop
+// Contatti page: the weld runs once, by itself, along the road to the workshop
 const where = $('.where');
 if (where && !calm) {
   const arts = $$('.way', where).map(e => { const path = $('.run', e); return { path, size: path.getTotalLength(), tip: $('.tip', e) }; }), time = 4200;
