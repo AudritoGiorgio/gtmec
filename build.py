@@ -12,8 +12,8 @@ PROJECTS=[]
 PUBLIC=False
 T={}
 # company facts under the opening: label, fact, one line of explanation
-FACTS=[('years',('Esperienza','Experience'),('Dal 2007','Since 2007'),('Attività continuativa nella costruzione metalmeccanica e impiantistica, con sistema di qualità certificato ISO 9001','Continuous work in metal and plant construction, with an ISO 9001 certified quality system')),
-('work',('Lavorazioni','Processes'),('Saldatura e meccanica','Welding and machining'),('Saldature di precisione e lavorazioni meccaniche fedeli al disegno','Precision welding and machining, true to the drawing')),
+FACTS=[('years',('Esperienza','Experience'),('Dal 2007','Since 2007'),('Attività continuativa nella costruzione metalmeccanica e impiantistica','Continuous work in metal and plant construction')),
+('work',('Lavorazioni','Processes'),('Saldatura e meccanica','Welding and machining'),('Saldature di precisione e lavorazioni meccaniche secondo disegno','Precision welding and machining to drawing')),
 ('metals',('Materiali','Materials'),('Inox, alluminio e leghe','Stainless, aluminium and alloys'),('Lavorazione di acciaio inox, alluminio, ferro, ghisa e altri materiali','We work stainless steel, aluminium, carbon steel, cast iron and other materials')),
 ('fields',('Settori','Sectors'),('Applicazioni critiche','Critical applications'),('Realizzazioni per settori industriali ad alte esigenze igieniche e strutturali','Built for industries with high hygienic and structural demands'))]
 # text for people who cannot see an image, in both languages
