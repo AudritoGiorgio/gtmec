@@ -212,7 +212,7 @@ body=f"""<section class="dark joint">
 <i id="preparazione"></i><i id="flussaggio"></i>
 <div class="hold">
 <div class="tell">{t('sv','Servizi','Services','h1')}
-{t('svp','Saldatura TIG manuale e orbitale su lamiere, tubi e telai, fino alla finitura della superficie','Manual and orbital TIG welding of sheet metal, pipes and frames, through to the surface finish','p',' class="lead"')}
+{t('svp','Saldatura TIG su lamiere e telai, saldatura orbitale su tubi e finitura superficiale','TIG welding of sheet metal and frames, orbital welding of pipes, and surface finishing','p',' class="lead"')}
 <nav aria-label="Servizi / Services">{''.join(t('h-'+k,x,y,'a',f' href="#{k}"') for k,x,y in STEPS)}</nav></div>
 {notes('pr',PREP,'say3')}
 <div class="tube" role="img" {alt('a-joint','Due tubi in acciaio inox accostati. In sezione si vedono i due tamponi, l’argon che riempie il tubo e il cordone TIG sul giunto','Two stainless steel pipes brought together. The section shows the two plugs, the argon filling the pipe and the TIG bead on the joint','aria-label')}>
