@@ -197,8 +197,8 @@ PIECES=[('sheet','Lamiere','Giunti testa a testa, d’angolo e a T. Punti di fis
 ('pipes','Tubi','Giunti tra tubi, curve, flange e innesti. Piena penetrazione, con argon anche all’interno.','Pipes','Joints between pipes, elbows, flanges and branches. Full penetration, with argon on the inside too.','Tubo in acciaio inox con un giunto testa a testa, un innesto e una flangia saldati','Stainless steel pipe with a welded butt joint, branch and flange'),
 ('frame','Telai','Telai su misura in tubolari e profili, realizzati secondo disegno.','Frames','Custom frames in square tube and profiles, made to drawing.','Nodo di un telaio in tubolare quadro con fazzoletto e piastra saldati','Corner of a square tube frame with a welded gusset')]
 FINISH=[('satin','Satinatura','Abrasivi fini passati in una sola direzione tolgono i segni di lavorazione e danno una grana uniforme.','Per superfici a vista o da pulire spesso','Satin finish','Fine abrasives, moved in one direction, remove machining marks and leave an even grain.','For visible surfaces, or surfaces cleaned often'),
-('pick','Decapaggio chimico','Una soluzione acida scioglie gli ossidi e gli aloni lasciati dal calore. Dopo il risciacquo l’inox torna a proteggersi dalla corrosione.','Dopo la saldatura dell’acciaio inox','Chemical pickling','An acid solution dissolves the oxides and stains left by heat. After rinsing, stainless steel protects itself from corrosion again.','After welding stainless steel'),
-('blast','Sabbiatura','Un getto di abrasivo pulisce tutta la superficie e la rende opaca. Per l’inox si usa abrasivo che non ha mai toccato il ferro.','Per pezzi grandi, forme complesse o come fondo per la vernice','Sandblasting','A jet of abrasive cleans the whole surface and makes it matt. For stainless steel the abrasive must never have touched iron.','For large pieces, complex shapes, or as a base for paint')]
+('polish','Lucidatura','Abrasivi sempre più fini e paste lucidanti spianano i segni della lavorazione. La superficie diventa liscia e riflettente.','Per parti a vista e superfici lisce','Polishing','Finer and finer abrasives and polishing pastes level the machining marks. The surface becomes smooth and reflective.','For visible parts and smooth surfaces'),
+('peen','Micro-pallinatura','Microsfere lanciate ad aria compressa colpiscono tutta la superficie. L’aspetto diventa opaco e uniforme, senza una direzione di grana.','Per forme complesse e superfici senza riflessi','Micro shot peening','Tiny beads driven by compressed air strike the whole surface. The look becomes matt and even, with no grain direction.','For complex shapes and surfaces without glare')]
 STEPS=[('preparazione','Preparazione','Preparation'),('flussaggio','Flussaggio','Purging'),('saldatura','Saldatura TIG','TIG welding'),('finitura','Finitura','Finishing')]
 WIDE='(max-width:760px) 210vw, 100vw'
 # where each part of the torch is in the photo, and where its number stands (2400 x 1300)
@@ -246,7 +246,7 @@ body=f"""<section class="dark joint">
 <section class="band light finish" id="finitura">
 <div class="tell">{t('fi','Finitura','Finishing','h2')}
 {t('fip','Il calore lascia ossidi e aloni intorno al cordone. La finitura li toglie e dà alla superficie l’aspetto richiesto.','Heat leaves oxides and stains around the bead. Finishing removes them and gives the surface the look it needs.','p',' class="lead"')}</div>
-<div class="tube" role="img" {alt('a-fin','Un tubo con tre saldature: prima con gli aloni del calore, poi satinato, decapato e sabbiato','A pipe with three welds: first with heat stains, then satin finished, pickled and sandblasted','aria-label')}>{LAY('f-raw','')}{''.join(LAY('f-'+x[0],'f-'+x[0]) for x in FINISH)}</div>
+<div class="tube" role="img" {alt('a-fin','Un tubo con tre saldature: prima con gli aloni del calore, poi satinato, lucidato e micro-pallinato','A pipe with three welds: first with heat stains, then satin finished, polished and micro shot peened','aria-label')}>{LAY('f-raw','')}{''.join(LAY('f-'+x[0],'f-'+x[0]) for x in FINISH)}</div>
 <ul>{''.join(f'<li>{pic("m-"+k,1200,924,"(max-width:760px) 100vw, 32vw","a-m-"+k,"Superficie da vicino: "+a.lower(),"Surface close-up: "+c.lower(),small=600)}{t("f-"+k,a,c,"h3")}{t("f-"+k+"-p",b,d,"p")}{t("f-"+k+"-u",u,v,"p"," class=use")}</li>' for k,a,b,u,c,d,v in FINISH)}</ul>
 </section>
 <section class="band mid also">
@@ -256,7 +256,7 @@ body=f"""<section class="dark joint">
 """
 p=h[:h.index('<main>')+6]+body+h[h.index('</main>'):]
 p=p.replace('<title>GTmec: dal disegno all’impianto</title>','<title>GTmec: i servizi</title>').replace('href="#azienda">Vai','href="#preparazione">Vai')
-p=re.sub(r'(name="claude:search" content=")[^"]*',r'\1Services page of the GTmec website, in Italian and English: the journey of one welded joint. Preparation, argon purging inside pipes, manual TIG welding of sheet metal, pipes and frames, orbital TIG welding, then satin finish, chemical pickling and sandblasting. The scroll closes the pipe, fills it with argon and welds it.',p)
+p=re.sub(r'(name="claude:search" content=")[^"]*',r'\1Services page of the GTmec website, in Italian and English: the journey of one welded joint. Preparation, argon purging inside pipes, manual TIG welding of sheet metal, pipes and frames, orbital TIG welding, then satin finish, polishing and micro shot peening. The scroll closes the pipe, fills it with argon and welds it.',p)
 write('servizi.html',p,'GTmec: services')
 
 if PROJECTS:

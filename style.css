@@ -440,8 +440,8 @@ body:has(.joint) header{background:var(--deep)}
 .finish .tube{--done:1;margin-block:-2vw -3vw;left:calc(50% + 0px);--l:0%;--r:0%}
 .finish .tube img+img{--e:calc(var(--done)*102%);clip-path:inset(0 max(var(--r),100% - var(--e)) 0 min(var(--l),var(--e)))}
 .finish .f-satin{--r:65%}
-.finish .f-pick{--l:35%;--r:35%}
-.finish .f-blast{--l:65%}
+.finish .f-polish{--l:35%;--r:35%}
+.finish .f-peen{--l:65%}
 .finish ul{margin-top:clamp(8px,1vw,16px)}
 .use{margin-top:14px;font-weight:600;max-width:27em}
 
