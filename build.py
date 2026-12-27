@@ -41,7 +41,7 @@ SEAM=[('wide',1440,4180,'M800.0 -10.0C800.0 9.9 800.0 19.9 800.0 33.1C800.0 392.
 # what each sector asks of a weld. Keep only what the workshop really does and checks
 NEED={'alimentare':('Saldature sanitarie a piena penetrazione per le parti a contatto con il cibo. Strutture, telai e carterature per <span class="nb">macchine e impianti</span>','Full-penetration sanitary welds for parts in contact with food. Structures, frames and guards for machines and plants'),
 'farmaceutico':('Saldature con flussaggio inerte','Inert-gas purged welds'),
-'energetico':('Resistenza a fatica termica, cicli di pressione e sollecitazioni strutturali continue','Resistance to thermal fatigue, pressure cycling and continuous structural loads'),
+'energetico':('Componenti, strutture e tubazioni per trattamento acque e depuratori','Components, frames and pipework for water treatment and purification plants'),
 'acque':('Tenuta alla corrosione interstiziale, ai cloruri e agli agenti chimici aggressivi','Resistance to crevice corrosion, chlorides and aggressive chemical agents')}
 facts='\n'.join(f'<div><dt>0{n} / {t("f-"+k,*l)}</dt>{t("f-"+k+"-d",*d,"dd",' class="val"')}{t("f-"+k+"-p",*p,"dd")}</div>' for n,(k,l,d,p) in enumerate(FACTS,1))
 ANG=(-43,-14,14,43)
