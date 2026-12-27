@@ -40,7 +40,7 @@ SEAM=[('wide',1440,4180,'M800.0 -10.0C800.0 9.9 800.0 19.9 800.0 33.1C800.0 392.
 ('phone',390,3190,'M355.0 -10.0C355.0 51.9 355.0 103.8 355.0 173.0C355.0 348.8 44.6 374.2 35.0 550.0C27.2 693.3 27.2 836.7 35.0 980.0C42.4 1115.2 347.6 1104.8 355.0 1240.0C362.8 1383.3 362.8 1526.7 355.0 1670.0C347.6 1805.2 42.4 1794.8 35.0 1930.0C27.2 2073.3 27.2 2216.7 35.0 2360.0C42.4 2495.2 347.6 2484.8 355.0 2620.0C362.8 2763.3 362.8 2906.7 355.0 3050.0C353.0 3086.0 350.0 3104.0 350.0 3140.0')]
 # what each sector asks of a weld. Keep only what the workshop really does and checks
 NEED={'alimentare':('Saldature sanitarie a piena penetrazione per le parti a contatto con il cibo. Strutture, telai e carterature per <span class="nb">macchine e impianti</span>','Full-penetration sanitary welds for parts in contact with food. Structures, frames and guards for machines and plants'),
-'farmaceutico':('Saldature con flussaggio inerte, <span class="nb">micro-rugosità</span> controllata (Ra) e passivazione','Inert-gas purged welds, controlled <span class="nb">micro-roughness</span> (Ra) and passivation'),
+'farmaceutico':('Saldature con flussaggio inerte','Inert-gas purged welds'),
 'energetico':('Resistenza a fatica termica, cicli di pressione e sollecitazioni strutturali continue','Resistance to thermal fatigue, pressure cycling and continuous structural loads'),
 'acque':('Tenuta alla corrosione interstiziale, ai cloruri e agli agenti chimici aggressivi','Resistance to crevice corrosion, chlorides and aggressive chemical agents')}
 facts='\n'.join(f'<div><dt>0{n} / {t("f-"+k,*l)}</dt>{t("f-"+k+"-d",*d,"dd",' class="val"')}{t("f-"+k+"-p",*p,"dd")}</div>' for n,(k,l,d,p) in enumerate(FACTS,1))
