@@ -245,7 +245,7 @@ body=f"""<section class="dark joint">
 </section>
 <section class="band light finish" id="finitura">
 <div class="tell">{t('fi','Finitura','Finishing','h2')}
-{t('fip','Il calore lascia ossidi e aloni intorno al cordone. La finitura li toglie e dà alla superficie l’aspetto e la pulibilità richiesti.','Heat leaves oxides and stains around the bead. Finishing removes them and gives the surface the look and cleanability it needs.','p',' class="lead"')}</div>
+{t('fip','Il calore lascia ossidi e aloni intorno al cordone. La finitura li toglie e dà alla superficie l’aspetto richiesto.','Heat leaves oxides and stains around the bead. Finishing removes them and gives the surface the look it needs.','p',' class="lead"')}</div>
 <div class="tube" role="img" {alt('a-fin','Un tubo con tre saldature: prima con gli aloni del calore, poi satinato, decapato e sabbiato','A pipe with three welds: first with heat stains, then satin finished, pickled and sandblasted','aria-label')}>{LAY('f-raw','')}{''.join(LAY('f-'+x[0],'f-'+x[0]) for x in FINISH)}</div>
 <ul>{''.join(f'<li>{pic("m-"+k,1200,924,"(max-width:760px) 100vw, 32vw","a-m-"+k,"Superficie da vicino: "+a.lower(),"Surface close-up: "+c.lower(),small=600)}{t("f-"+k,a,c,"h3")}{t("f-"+k+"-p",b,d,"p")}{t("f-"+k+"-u",u,v,"p"," class=use")}</li>' for k,a,b,u,c,d,v in FINISH)}</ul>
 </section>
