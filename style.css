@@ -367,11 +367,11 @@ body:has(.joint) header{background:var(--deep)}
 /* with the script: the stage stands still and the scroll moves --close, --open, --gas, --in, --weld and --shut from 0 to 1 */
 .plays{height:560vh}
 .plays .hold{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;padding:0}
-.plays .hold>.tube{position:absolute;top:57.5%;left:50%;margin:calc(var(--w)*-.15625) 0 0 calc(var(--w)/-2)}
-.plays .tell{position:absolute;left:var(--gap);right:var(--gap);top:clamp(104px,15vh,160px);z-index:1}
+.plays .hold>.tube{position:absolute;top:61.5%;left:50%;margin:calc(var(--w)*-.15625) 0 0 calc(var(--w)/-2)}
+.plays .tell{position:absolute;left:var(--gap);right:var(--gap);top:clamp(106px,12.8vh,140px);z-index:1}
 .plays .tell>*{max-width:min(27em,43vw)}
 .plays .two .lead{max-width:min(25em,34.5vw)}
-.plays .tell nav{max-width:none}
+.plays .tell nav{max-width:none;margin-top:12px}
 .plays .hold ol{position:absolute;left:var(--gap);right:var(--gap);bottom:clamp(24px,5vh,56px);margin:0;z-index:1}
 .plays .tell,.plays .hold ol{transition:opacity .45s var(--ease),transform .7s var(--ease),visibility .45s}
 .plays .off{opacity:0;visibility:hidden;transform:translateY(18px)}
@@ -387,7 +387,7 @@ body:has(.joint) header{background:var(--deep)}
 .plays .l-gas{--m:linear-gradient(to top,#000 calc(var(--gas)*100% - 8%),transparent calc(12% + var(--gas)*100%));opacity:min(1,var(--gas)*3)}
 .plays .l-weld{--m:linear-gradient(#000 calc(18% + var(--weld)*64%),transparent calc(20% + var(--weld)*64%));opacity:min(1,var(--weld)*40)}
 .plays .l-done{--a:calc((1 - var(--shut))*52% - 1%);--m:linear-gradient(90deg,#000 calc(50% - var(--a) - .5%),transparent calc(50% - var(--a)),transparent calc(50% + var(--a)),#000 calc(50% + var(--a) + .5%));-webkit-mask:var(--m);mask:var(--m);opacity:min(1,var(--shut)*40)}
-.plays .l-torch{transform:translate(calc((1 - var(--in))*8%),calc((1 - var(--in))*-46%));opacity:min(1,var(--in)*4)}
+.plays .l-torch{transform:translate(calc((1 - var(--in))*8%),calc((1 - var(--in))*-46%));opacity:min(1,var(--in)*4);-webkit-mask:linear-gradient(transparent 2%,#000 34%);mask:linear-gradient(transparent 2%,#000 34%)}
 .plays .glow{opacity:var(--arc-on)}
 
 /* TIG: one photo with its parts numbered */
@@ -450,7 +450,7 @@ body:has(.joint) header{background:var(--deep)}
 .tube{--w:150vw}
 .finish .tube{--w:100vw}
 .plays .tell>*,.plays .two .lead{max-width:30em}
-.plays .hold>.tube{top:60%}
+.plays .hold>.tube{top:63%}
 .plays .l-torch{-webkit-mask:linear-gradient(transparent 30%,#000 62%);mask:linear-gradient(transparent 30%,#000 62%)}
 .torch .tell{position:static;width:auto;padding:var(--band) var(--gap) 0}
 .torch .tell+.parts{margin-top:32px}
@@ -473,7 +473,7 @@ body:has(.joint) header{background:var(--deep)}
 .plays{height:480vh}
 .plays .tell{top:96px}
 .plays .two .lead{max-width:none}
-.plays .hold>.tube{top:62%}
+.plays .hold>.tube{top:63.5%}
 .plays .hold ol{display:grid;bottom:32px}
 .plays .hold li{grid-area:1/1;align-self:start;min-height:6.4em}
 .plays .hold li:not(.on){opacity:0}
@@ -505,7 +505,7 @@ body:has(.joint) header .logo b{font-size:36px}
 .plays .tell{top:92px}
 .plays .tell h1,.plays .tell h2{font-size:40px}
 .plays .tell .lead{margin-top:10px;font-size:var(--t5)}
-.plays .tell nav{margin-top:8px}
+.plays .tell nav{margin-top:2px}
 .plays .hold ol{bottom:16px}
 }
 @media(max-width:760px){.turn{--s:min(100vw - 24px,480px)}.turn .spots circle{r:56px}.turn .spots .end{r:11px}.turn .spots text{font-size:54px}.turn b{width:34px;height:34px;margin:-17px}}

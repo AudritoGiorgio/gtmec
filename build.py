@@ -175,7 +175,7 @@ def pic(f,w,h,sizes,k=None,it='',en='',small=1280,eager=False,cls=''):
     a=alt(k,it,en) if k else 'alt=""'
     return f'<img{f' class="{cls}"' if cls else ''} src="img/{f}.webp" srcset="img/{f}-{small}.webp {small}w, img/{f}.webp {w}w" sizes="{sizes}" width="{w}" height="{h}"{"" if eager else ' loading="lazy"'} {a}>'
 def notes(k,rows,cls):return f'<ol class="{cls}">'+''.join(f'<li>{t(f"{k}{n}",x[0],x[2],"strong")}{t(f"{k}{n}p",x[1],x[3],"span")}</li>' for n,x in enumerate(rows))+'</ol>'
-PREP=[('Taglio a squadro','I due bordi si toccano su tutto il giro','Square cut','The two edges touch all the way round'),
+PREP=[('Taglio a squadro','I bordi si toccano su tutto il profilo','Square cut','The edges touch along the whole profile'),
 ('Sbavatura e pulizia','Si tolgono bava, olio e polvere, che sporcano il bagno','Deburring and cleaning','Burrs, oil and dust are removed, because they dirty the weld pool'),
 ('Allineamento','I pezzi si fissano con piccoli punti di saldatura','Alignment','The pieces are held by small tack welds')]
 PURGE=[('Chiudere','Due tamponi isolano il tratto di tubo intorno al giunto','Close','Two plugs isolate the pipe around the joint'),
