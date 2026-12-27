@@ -76,7 +76,7 @@ h=f'''<!DOCTYPE html>
 <meta charset="utf-8">
 <title>GTmec: dal disegno all’impianto</title>{ROBOTS}
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Lavorazione dell’acciaio inox, saldature TIG e componenti su disegno per l’industria. Azienda certificata ISO 9001.">
+<meta name="description" content="Lavorazione dell’acciaio inox, saldature TIG e componenti su disegno per l’industria.">
 <meta name="theme-color" content="#0a1420">
 <link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{stamp('style.css')}">
